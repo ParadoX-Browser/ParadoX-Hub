@@ -1,0 +1,23 @@
+{
+  "addedAt": "2026-12-26",
+  "author": "ParadoX contributors",
+  "category": "extension",
+  "description": "書庫の項目をキーワード付きでDiscordへ（確認して送る）",
+  "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/paradox-discord-archive.zip",
+  "id": "paradox-discord-archive",
+  "license": "MIT",
+  "name": "ParadoX 書庫→Discord",
+  "network": "ユーザーが設定したDiscord Webhookへ、プレビュー確認した書庫項目だけを送る",
+  "paradoxRange": ">=1.0.1",
+  "permissions": [
+    "paradoxLibrary",
+    "storage",
+    "https://discord.com/*",
+    "https://discordapp.com/*"
+  ],
+  "sha256": "daf28f649caa9418dd1197c3e956e1c08bbd93bf6625f24a7f9f2ea632f83993",
+  "status": "published",
+  "tier": "verified",
+  "updatedAt": "2026-12-26",
+  "version": "1.0.0"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "lang-ja",
+  "category": "language",
+  "name": "日本語",
+  "author": "ParadoX contributors",
+  "description": "内蔵言語",
+  "license": "MIT",
+  "tier": "verified",
+  "status": "published",
+  "code": "ja",
+  "rtl": false,
+  "strings": 728,
+  "addedAt": "2026-12-24",
+  "updatedAt": "2026-12-24"
+}

@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "addedAt": {
+      "format": "date",
+      "type": "string"
+    },
+    "author": {
+      "type": "string"
+    },
+    "baseVersion": {
+      "type": "string"
+    },
+    "category": {
+      "enum": [
+        "derivative",
+        "extension",
+        "language",
+        "theme"
+      ]
+    },
+    "code": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "download": {
+      "type": "string"
+    },
+    "file": {
+      "type": "string"
+    },
+    "homepage": {
+      "format": "uri",
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "type": "string"
+    },
+    "license": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "paradoxRange": {
+      "type": "string"
+    },
+    "permissions": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "platforms": {
+      "items": {
+        "enum": [
+          "windows",
+          "linux",
+          "macos",
+          "android"
+        ]
+      },
+      "type": "array"
+    },
+    "preview": {
+      "type": "string"
+    },
+    "rtl": {
+      "type": "boolean"
+    },
+    "screenshots": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "source": {
+      "format": "uri",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "published",
+        "pending-approval",
+        "unlisted"
+      ]
+    },
+    "strings": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "tier": {
+      "enum": [
+        "verified",
+        "community"
+      ]
+    },
+    "updatedAt": {
+      "format": "date",
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "network": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "category",
+    "name",
+    "author",
+    "description",
+    "tier",
+    "status"
+  ],
+  "title": "ParadoX Hub registry entry",
+  "type": "object"
+}

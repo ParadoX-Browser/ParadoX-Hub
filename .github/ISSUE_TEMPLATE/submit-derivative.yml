@@ -1,0 +1,56 @@
+name: 派生ブラウザの掲載希望
+description: ParadoX派生ブラウザをHubに載せる
+title: "[派生] "
+labels: ["submission", "derivative"]
+body:
+  - type: input
+    id: name
+    attributes: {label: ブラウザ名}
+    validations: {required: true}
+  - type: textarea
+    id: diff
+    attributes:
+      label: ParadoXとの違い
+      description: UI、機能、対象ユーザーなど。
+    validations: {required: true}
+  - type: input
+    id: download
+    attributes:
+      label: 配布先URL
+      description: 作者の配布先（GitHub Releases等）。Hubではバイナリを預かりません。
+    validations: {required: true}
+  - type: input
+    id: source
+    attributes: {label: ソースURL（任意）}
+  - type: input
+    id: base
+    attributes:
+      label: ベースにしたParadoXのバージョン
+      placeholder: "1.0.1"
+  - type: checkboxes
+    id: platforms
+    attributes:
+      label: 対応OS
+      options:
+        - {label: Windows}
+        - {label: Linux}
+        - {label: macOS}
+        - {label: Android}
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: 住み分けルール
+      options:
+        - label: 自分の名前とロゴを使っている（ParadoXのロゴ・キャラ画像を使っていない）
+          required: true
+        - label: 「ParadoXベース」であることを明記している
+          required: true
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: 確認
+      options:
+        - label: 投稿物は自分が権利を持つか、再配布可能なライセンスである
+          required: true
+        - label: 審査を経て掲載されること、掲載が保証されないことを理解した
+          required: true

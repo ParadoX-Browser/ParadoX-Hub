@@ -1,0 +1,15 @@
+{
+  "id": "lang-ar",
+  "category": "language",
+  "name": "العربية",
+  "author": "ParadoX contributors",
+  "description": "同梱言語パック",
+  "license": "MIT",
+  "tier": "verified",
+  "status": "published",
+  "code": "ar",
+  "rtl": true,
+  "strings": 728,
+  "addedAt": "2026-12-24",
+  "updatedAt": "2026-12-24"
+}

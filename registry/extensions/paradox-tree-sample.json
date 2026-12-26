@@ -1,0 +1,20 @@
+{
+  "addedAt": "2026-12-24",
+  "author": "ParadoX contributors",
+  "category": "extension",
+  "description": "ParadoX APIサンプル：ツリー表示と移動",
+  "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/paradox-tree-sample.zip",
+  "id": "paradox-tree-sample",
+  "license": "MIT",
+  "name": "ParadoX Tree Sample",
+  "paradoxRange": ">=1.0.1",
+  "permissions": [
+    "paradoxRead",
+    "paradoxWrite"
+  ],
+  "sha256": "c4e415812753bd6576fb7e878398dec5b0cd422277348c48c13f8ad23d772262",
+  "status": "published",
+  "tier": "verified",
+  "updatedAt": "2026-12-26",
+  "version": "1.0.0"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "theme-monochrome",
+  "category": "theme",
+  "name": "モノクロ",
+  "author": "ParadoX contributors",
+  "description": "内蔵カラーテーマ",
+  "license": "MIT",
+  "tier": "verified",
+  "status": "published",
+  "addedAt": "2026-12-24",
+  "updatedAt": "2026-12-24"
+}

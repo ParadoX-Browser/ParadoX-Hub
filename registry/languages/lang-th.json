@@ -1,0 +1,15 @@
+{
+  "id": "lang-th",
+  "category": "language",
+  "name": "ไทย",
+  "author": "ParadoX contributors",
+  "description": "同梱言語パック",
+  "license": "MIT",
+  "tier": "verified",
+  "status": "published",
+  "code": "th",
+  "rtl": false,
+  "strings": 728,
+  "addedAt": "2026-12-24",
+  "updatedAt": "2026-12-24"
+}

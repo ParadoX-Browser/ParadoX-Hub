@@ -1,0 +1,37 @@
+name: 拡張機能の投稿
+description: 拡張機能をHubに載せる
+title: "[拡張] "
+labels: ["submission", "extension"]
+body:
+  - type: input
+    id: name
+    attributes: {label: 拡張機能名}
+    validations: {required: true}
+  - type: textarea
+    id: desc
+    attributes: {label: 説明}
+    validations: {required: true}
+  - type: textarea
+    id: file
+    attributes:
+      label: ファイル
+      description: 拡張機能のzipをこのIssueに添付してください。実行ファイル（exe/dll/so等）は含めないでください。
+    validations: {required: true}
+  - type: textarea
+    id: network
+    attributes:
+      label: 外部通信の申告
+      description: 外部サーバーへデータを送る場合は送信先と内容を書いてください。なければ「なし」。
+    validations: {required: true}
+  - type: input
+    id: source
+    attributes: {label: ソースURL（任意）}
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: 確認
+      options:
+        - label: 投稿物は自分が権利を持つか、再配布可能なライセンスである
+          required: true
+        - label: 審査を経て掲載されること、掲載が保証されないことを理解した
+          required: true

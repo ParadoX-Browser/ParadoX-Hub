@@ -1,0 +1,24 @@
+name: テーマ・ユーザーCSSの投稿
+description: テーマやユーザーCSSをHubに載せる
+title: "[テーマ] "
+labels: ["submission", "theme"]
+body:
+  - type: input
+    id: name
+    attributes: {label: テーマ名}
+    validations: {required: true}
+  - type: textarea
+    id: file
+    attributes:
+      label: ファイルとプレビュー
+      description: CSSファイルとプレビュー画像を添付してください。外部URLの読み込み（@import等）は原則禁止です。
+    validations: {required: true}
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: 確認
+      options:
+        - label: 投稿物は自分が権利を持つか、再配布可能なライセンスである
+          required: true
+        - label: 審査を経て掲載されること、掲載が保証されないことを理解した
+          required: true

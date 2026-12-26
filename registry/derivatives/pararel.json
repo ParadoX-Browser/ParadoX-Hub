@@ -1,0 +1,20 @@
+{
+  "id": "pararel",
+  "category": "derivative",
+  "name": "Pararel",
+  "author": "天根 美代",
+  "description": "Chrome寄りのUIを持つParadoX派生ブラウザ。Hover & Clickや言語パック方式はParadoXと共通。",
+  "license": "MIT",
+  "tier": "community",
+  "status": "pending-approval",
+  "baseVersion": "1.0.1",
+  "platforms": [
+    "windows",
+    "linux"
+  ],
+  "screenshots": [],
+  "download": "",
+  "addedAt": "2026-12-24",
+  "updatedAt": "2026-12-24",
+  "note": "初期掲載は作者の了承を得てから status を published にし、download / source / screenshots を埋める"
+}

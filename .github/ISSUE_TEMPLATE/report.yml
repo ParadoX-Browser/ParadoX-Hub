@@ -1,0 +1,15 @@
+name: 通報
+description: 掲載物に関する問題の報告
+title: "[通報] "
+labels: ["report"]
+body:
+  - type: input
+    id: target
+    attributes: {label: 対象の掲載物}
+    validations: {required: true}
+  - type: textarea
+    id: problem
+    attributes:
+      label: 問題の内容
+      description: 悪意あるコード、権利侵害、説明との不一致など。
+    validations: {required: true}
