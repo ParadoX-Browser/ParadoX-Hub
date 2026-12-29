@@ -17,7 +17,8 @@
         "derivative",
         "extension",
         "language",
-        "theme"
+        "theme",
+        "sync-server"
       ]
     },
     "code": {
@@ -111,6 +112,19 @@
       "type": "string"
     },
     "network": {
+      "type": "string"
+    },
+    "parent": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "派生ブラウザの親エントリid。本家ParadoXはnull"
+    },
+    "capacity": {
+      "type": "string"
+    },
+    "registration": {
       "type": "string"
     }
   },

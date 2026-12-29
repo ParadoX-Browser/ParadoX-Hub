@@ -1,0 +1,14 @@
+{
+  "addedAt": "2026-12-29",
+  "author": "天根 美代",
+  "capacity": "1人16MBまで、利用者200人まで",
+  "category": "sync-server",
+  "description": "Pararel／ParadoXの両方で使える同期サーバーです。同期データは端末側で暗号化してから送るため、サーバー側では中身を読めません。Pararel独自機能のデータはParadoXには同期されません。",
+  "homepage": "https://pararel-paradox.tenemiyo.runs-on.dev/",
+  "id": "sync-tenemiyo",
+  "name": "天根 美代さんの同期サーバー",
+  "registration": "登録ページで名前を入れるだけでトークンが発行されます（計算問題はありません）。ParadoXの「同期」→「自動で登録」からも登録できます。",
+  "status": "published",
+  "tier": "community",
+  "updatedAt": "2026-12-29"
+}

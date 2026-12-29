@@ -12,10 +12,11 @@ const path = require('path');
 
 const root = path.join(__dirname, '..');
 const cats = [
-  ['derivatives', 'derivative', '派生ブラウザ'],
+  ['derivatives', 'derivative', '派生ブラウザ（血統ツリー）'],
   ['extensions', 'extension', '拡張機能'],
   ['languages', 'language', '言語ファイル'],
-  ['themes', 'theme', 'テーマ・ユーザーCSS']
+  ['themes', 'theme', 'テーマ・ユーザーCSS'],
+  ['sync-servers', 'sync-server', '同期サーバー']
 ];
 const REQUIRED = ['id', 'category', 'name', 'author', 'description', 'tier', 'status'];
 const TIERS = ['verified', 'community'];
@@ -81,6 +82,27 @@ function validateEntries(entries, baseRoot) {
     if (e.status && !STATUSES.includes(e.status)) {
       errors.push(at + ': status が不正です: ' + e.status);
     }
+    /* Lineage: a derivative's parent must be another derivative
+       entry (the root, ParadoX itself, has parent: null). */
+    if (e.category === 'derivative' && e.parent != null) {
+      const parent = entries.find((x) => x.id === e.parent);
+      if (!parent || parent.category !== 'derivative') {
+        errors.push(at + ': parent が派生ブラウザのエントリを指していません: ' + e.parent);
+      } else if (parent.id === e.id) {
+        errors.push(at + ': parent が自分自身を指しています');
+      }
+    }
+    if (e.category === 'sync-server' && e.status === 'published') {
+      let url = null;
+      try {
+        url = new URL(String(e.homepage || ''));
+      } catch (_err) {
+        /* reported below */
+      }
+      if (!url || url.protocol !== 'https:') {
+        errors.push(at + ': published な同期サーバーは https の homepage が必須です');
+      }
+    }
     if (e.permissions != null &&
         (!Array.isArray(e.permissions) ||
          e.permissions.some((p) => typeof p !== 'string'))) {
@@ -140,29 +162,85 @@ function build(baseRoot, now) {
   if (errors.length) return { errors };
   const published = publishedEntries(entries);
 
+  const card = (e) => {
+    const badge = e.tier === 'verified' ? '審査済み' : 'リンクのみ・自己責任';
+    const link = e.download || e.homepage || e.source || '';
+    const title = link
+      ? '<a href="' + esc(link) + '">' + esc(e.name) + '</a>'
+      : esc(e.name);
+    const version = e.version ? ' v' + esc(e.version) : '';
+    const perms = e.permissions && e.permissions.length
+      ? '<p>権限: ' + esc(e.permissions.join(', ')) + '</p>' : '';
+    const capacity = e.capacity
+      ? '<p>容量: ' + esc(e.capacity) + '</p>' : '';
+    const registration = e.registration
+      ? '<p>登録: ' + esc(e.registration) + '</p>' : '';
+    const source = e.source && e.source !== link
+      ? '<p><a href="' + esc(e.source) + '">ソース</a></p>' : '';
+    return '<article><h3>' + title + version + '</h3><p>' +
+      esc(e.description) + '</p><p>作者: ' + esc(e.author) +
+      ' / ' + badge + '</p>' + perms + capacity + registration +
+      source + '</article>';
+  };
+  /* Lineage tree: derivatives nest under their parent entry.
+     Roots are entries with no parent (or a parent that is not
+     published); children follow registry order. */
+  const lineage = (list) => {
+    const byId = new Map(list.map((e) => [e.id, e]));
+    const children = new Map();
+    const roots = [];
+    for (const e of list) {
+      if (e.parent && byId.has(e.parent)) {
+        if (!children.has(e.parent)) children.set(e.parent, []);
+        children.get(e.parent).push(e);
+      } else {
+        roots.push(e);
+      }
+    }
+    const render = (e, seen) => {
+      if (seen.has(e.id)) return '';
+      seen.add(e.id);
+      const kids = (children.get(e.id) || [])
+        .map((k) => render(k, seen)).join('\n');
+      return '<li>' + card(e) +
+        (kids ? '\n<ul>\n' + kids + '\n</ul>' : '') + '</li>';
+    };
+    return '<ul class="lineage">\n' +
+      roots.map((e) => render(e, new Set())).join('\n') + '\n</ul>';
+  };
   let sections = '';
   for (const [, category, label] of cats) {
     const list = published.filter((e) => e.category === category);
-    const cards = list.map((e) => {
-      const badge = e.tier === 'verified' ? '審査済み' : 'リンクのみ・自己責任';
-      const link = e.download || e.homepage || e.source || '';
-      const title = link
-        ? '<a href="' + esc(link) + '">' + esc(e.name) + '</a>'
-        : esc(e.name);
-      const version = e.version ? ' v' + esc(e.version) : '';
-      const perms = e.permissions && e.permissions.length
-        ? '<p>権限: ' + esc(e.permissions.join(', ')) + '</p>' : '';
-      return '<article><h3>' + title + version + '</h3><p>' +
-        esc(e.description) + '</p><p>作者: ' + esc(e.author) +
-        ' / ' + badge + '</p>' + perms + '</article>';
-    }).join('\n');
+    if (list.length === 0) continue;
+    let body;
+    if (category === 'derivative') {
+      body = '<p>ParadoXから派生したブラウザの系譜です。' +
+        '派生ブラウザは自分の名前とロゴを使い、' +
+        '「ParadoXベース」であることを明記しています。</p>\n' +
+        lineage(list);
+    } else if (category === 'sync-server') {
+      body = '<p>同期サーバーは第三者も作ることができます。' +
+        '同期データは端末側で暗号化してから送るため、' +
+        'サーバーの運営者が中身を読むことはできません。' +
+        'ご自身のサーバーをこのリストへ追加したい場合は、' +
+        '<a href="https://github.com/ParadoX-Browser/ParadoX-Hub/issues/new?template=submit-sync-server.yml">' +
+        '投稿フォーム</a>からお知らせください。審査を経て掲載します。</p>\n' +
+        list.map(card).join('\n');
+    } else {
+      body = list.map(card).join('\n');
+    }
     sections += '<section><h2>' + label + '（' + list.length +
-      '）</h2>\n' + cards + '</section>\n';
+      '）</h2>\n' + body + '</section>\n';
   }
   const html = '<!DOCTYPE html>\n<html lang="ja"><head><meta charset="utf-8">\n' +
     '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
-    '<title>ParadoX Hub</title></head><body>\n<h1>ParadoX Hub</h1>\n' +
-    '<p>派生ブラウザ、拡張機能、言語ファイル、テーマが集まる溜まり場。' +
+    '<title>ParadoX Hub</title>' +
+    '<meta name="description" content="ParadoX の派生ブラウザ、拡張機能、言語ファイル、テーマ、同期サーバーが集まる場所です。">' +
+    '<style>.lineage,.lineage ul{list-style:none;padding-left:1.2em}' +
+    '.lineage{padding-left:0}.lineage li{border-left:2px solid #8b7fd4;' +
+    'padding-left:1em;margin:.4em 0}</style>' +
+    '</head><body>\n<h1>ParadoX Hub</h1>\n' +
+    '<p>派生ブラウザ、拡張機能、言語ファイル、テーマ、同期サーバーが集まる場所です。' +
     '拡張機能は ParadoX の「…」→「拡張機能」から入れられます。</p>\n' +
     sections + '</body></html>\n';
   const registry = {

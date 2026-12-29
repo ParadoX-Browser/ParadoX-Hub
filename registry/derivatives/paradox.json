@@ -1,0 +1,19 @@
+{
+  "addedAt": "2026-12-29",
+  "author": "ParadoX contributors",
+  "category": "derivative",
+  "description": "本家です。戻る／進むに「世界線」を入れ、戻って別ページへ進んでも元の分岐を失わないブラウザです。",
+  "homepage": "https://paradox-browser.github.io/ParadoX/",
+  "id": "paradox",
+  "license": "MIT",
+  "name": "ParadoX",
+  "parent": null,
+  "platforms": [
+    "windows",
+    "linux"
+  ],
+  "source": "https://github.com/ParadoX-Browser/ParadoX",
+  "status": "published",
+  "tier": "verified",
+  "updatedAt": "2026-12-29"
+}

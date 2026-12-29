@@ -1,0 +1,38 @@
+name: 同期サーバーの掲載希望
+description: 同期サーバーをHubのリストに載せる
+title: "[同期サーバー] "
+labels: ["submission", "sync-server"]
+body:
+  - type: input
+    id: name
+    attributes: {label: サーバー名}
+    validations: {required: true}
+  - type: input
+    id: url
+    attributes:
+      label: サーバーURL
+      description: https のURL。トークン発効ページがあればそのURLでも構いません。
+    validations: {required: true}
+  - type: input
+    id: operator
+    attributes: {label: 運営者名}
+    validations: {required: true}
+  - type: textarea
+    id: capacity
+    attributes:
+      label: 容量・利用者の上限
+      description: 例：1人16MBまで、利用者200人まで
+  - type: textarea
+    id: registration
+    attributes:
+      label: 登録方法
+      description: トークンの発行方法など。ParadoXの「自動で登録」に対応している場合はその旨も書いてください。
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: 確認
+      options:
+        - label: 同期データは暗号文のまま保存し、中身を読まない運用である
+          required: true
+        - label: 審査を経て掲載されること、掲載が保証されないことを理解した
+          required: true

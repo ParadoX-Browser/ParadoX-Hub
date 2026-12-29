@@ -1,20 +1,21 @@
 {
-  "id": "pararel",
-  "category": "derivative",
-  "name": "Pararel",
+  "addedAt": "2026-12-24",
   "author": "天根 美代",
-  "description": "Chrome寄りのUIを持つParadoX派生ブラウザ。Hover & Clickや言語パック方式はParadoXと共通。",
-  "license": "MIT",
-  "tier": "community",
-  "status": "pending-approval",
   "baseVersion": "1.0.1",
+  "category": "derivative",
+  "description": "ParadoXベースの派生ブラウザです。独自UI（Rainbow Glass）を持ち、探索方式やTeleporter、端末内翻訳などを備えています。",
+  "download": "",
+  "id": "pararel",
+  "license": "MIT",
+  "name": "Pararel",
+  "note": "2026-12-29に作者の了承を得て掲載。配布先リンクは未確定のため、決まり次第 download / source を埋める",
+  "parent": "paradox",
   "platforms": [
     "windows",
     "linux"
   ],
   "screenshots": [],
-  "download": "",
-  "addedAt": "2026-12-24",
-  "updatedAt": "2026-12-24",
-  "note": "初期掲載は作者の了承を得てから status を published にし、download / source / screenshots を埋める"
+  "status": "published",
+  "tier": "community",
+  "updatedAt": "2026-12-29"
 }
