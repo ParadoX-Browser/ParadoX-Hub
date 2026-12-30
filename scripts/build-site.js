@@ -1,6 +1,9 @@
 'use strict';
 /* registry/ のエントリを検証し、published のものだけから
    site/index.html と site/registry.json を生成する。
+   あわせて changelog.json から site/changelog.html
+   （アップデート履歴）を生成する。履歴の追記手順は
+   README.md の「アップデート履歴の書き方」を参照。
    registry.json は ParadoX 本体が取得する機械可読の一覧
    （拡張機能ダイアログの Hub 一覧）。pending-approval /
    unlisted はどちらにも載せない。
@@ -147,6 +150,85 @@ function validateEntries(entries, baseRoot) {
   return errors;
 }
 
+/* アップデート履歴: changelog.json の entries を検証する。
+   公開済みの版だけを書くこと（未公開版を載せない）。
+   文言は敬語で、個人情報を入れない。 */
+const CHANGELOG_LISTS = [
+  ['added', '追加'],
+  ['changed', '変更'],
+  ['fixed', '修正'],
+  ['limitations', '既知の制限・未検証'],
+  ['notes', 'ご注意']
+];
+function loadChangelog(baseRoot) {
+  const file = path.join(baseRoot, 'changelog.json');
+  if (!fs.existsSync(file)) return { entries: [], errors: [] };
+  let data;
+  try {
+    data = JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch (err) {
+    return { entries: [], errors: ['changelog.json: JSONとして読めません: ' + err.message] };
+  }
+  const errors = [];
+  const entries = Array.isArray(data.entries) ? data.entries : null;
+  if (!entries) {
+    return { entries: [], errors: ['changelog.json: entries の配列がありません'] };
+  }
+  entries.forEach((e, i) => {
+    const at = 'changelog.json entries[' + i + ']';
+    for (const key of ['version', 'date', 'title']) {
+      if (typeof e[key] !== 'string' || !e[key].trim()) {
+        errors.push(at + ': 必須フィールド ' + key + ' がありません');
+      }
+    }
+    if (e.date && !/^\d{4}-\d{2}-\d{2}$/.test(e.date)) {
+      errors.push(at + ': date は YYYY-MM-DD で書いてください: ' + e.date);
+    }
+    if (!Array.isArray(e.platforms) || e.platforms.length === 0 ||
+        e.platforms.some((p) => typeof p !== 'string' || !p.trim())) {
+      errors.push(at + ': platforms は文字列の配列にしてください');
+    }
+    if (e.releaseUrl != null && e.releaseUrl !== '') {
+      let url = null;
+      try { url = new URL(String(e.releaseUrl)); } catch (_err) { /* below */ }
+      if (!url || url.protocol !== 'https:') {
+        errors.push(at + ': releaseUrl は https にしてください');
+      }
+    }
+    let items = 0;
+    for (const [key] of CHANGELOG_LISTS) {
+      if (e[key] == null) continue;
+      if (!Array.isArray(e[key]) ||
+          e[key].some((s) => typeof s !== 'string' || !s.trim())) {
+        errors.push(at + ': ' + key + ' は文字列の配列にしてください');
+      } else {
+        items += e[key].length;
+      }
+    }
+    if (items === 0) {
+      errors.push(at + ': 何が変わったかを added/changed/fixed 等に書いてください');
+    }
+  });
+  return { entries, errors };
+}
+
+function changelogArticle(e) {
+  const meta = esc(e.date) + ' / ' + esc((e.platforms || []).join('・'));
+  const title = e.releaseUrl
+    ? '<a href="' + esc(e.releaseUrl) + '">' + esc(e.version) + '</a>'
+    : esc(e.version);
+  let body = '';
+  for (const [key, label] of CHANGELOG_LISTS) {
+    const list = e[key] || [];
+    if (!list.length) continue;
+    body += '<h4>' + label + '</h4>\n<ul>\n' +
+      list.map((s) => '<li>' + esc(s) + '</li>').join('\n') + '\n</ul>\n';
+  }
+  return '<article class="release"><h3>' + title + '</h3>\n' +
+    '<p class="meta">' + meta + '</p>\n<p>' + esc(e.title) + '</p>\n' +
+    body + '</article>';
+}
+
 function publishedEntries(entries) {
   return entries
     .filter((e) => e.status === 'published' && !e._parseError)
@@ -158,8 +240,11 @@ function publishedEntries(entries) {
 
 function build(baseRoot, now) {
   const entries = loadEntries(baseRoot);
-  const errors = validateEntries(entries, baseRoot);
+  const changelog = loadChangelog(baseRoot);
+  const errors = validateEntries(entries, baseRoot).concat(changelog.errors);
   if (errors.length) return { errors };
+  /* 履歴は新しい版を上に表示する（データは古い順に追記する）。 */
+  const history = [...changelog.entries].reverse();
   const published = publishedEntries(entries);
 
   const card = (e) => {
@@ -242,7 +327,29 @@ function build(baseRoot, now) {
     '</head><body>\n<h1>ParadoX Hub</h1>\n' +
     '<p>派生ブラウザ、拡張機能、言語ファイル、テーマ、同期サーバーが集まる場所です。' +
     '拡張機能は ParadoX の「…」→「拡張機能」から入れられます。</p>\n' +
+    '<p><a href="changelog.html">アップデート履歴（何が変わったか）</a>／' +
+    '<a href="https://paradox-browser.github.io/ParadoX/">ダウンロードページ</a></p>\n' +
+    (history.length
+      ? '<section><h2>アップデート履歴</h2>\n' +
+        '<p>最新の更新です。過去の版も含めた一覧は' +
+        '<a href="changelog.html">アップデート履歴ページ</a>にあります。</p>\n' +
+        changelogArticle(history[0]) + '</section>\n'
+      : '') +
     sections + '</body></html>\n';
+  const changelogHtml = '<!DOCTYPE html>\n<html lang="ja"><head><meta charset="utf-8">\n' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+    '<title>アップデート履歴 | ParadoX Hub</title>' +
+    '<meta name="description" content="ParadoX の各バージョンで何が変わったか（追加・変更・修正・既知の制限）の一覧です。">' +
+    '<style>.release{border-left:2px solid #8b7fd4;padding-left:1em;margin:1.2em 0}' +
+    '.meta{color:#666}</style>' +
+    '</head><body>\n<h1>アップデート履歴</h1>\n' +
+    '<p>ParadoX の各バージョンで何が変わったかを、追加・変更・修正・既知の制限に分けて書いています。' +
+    'バージョン名の先頭の文字はプラットフォームを表します（A=Android、L=Linux、I=iOS、W=Windows）。</p>\n' +
+    '<p><a href="./">ParadoX Hub トップへ戻る</a>／' +
+    '<a href="https://paradox-browser.github.io/ParadoX/">ダウンロードページ</a></p>\n' +
+    history.map(changelogArticle).join('\n') +
+    '\n<p>本ソフトウェアはAIを使用して開発しています。個人開発のため、セキュリティ更新が遅れる可能性があります。</p>\n' +
+    '</body></html>\n';
   const registry = {
     generatedAt: (now || new Date()).toISOString(),
     entries: published
@@ -250,6 +357,7 @@ function build(baseRoot, now) {
   const siteDir = path.join(baseRoot, 'site');
   fs.mkdirSync(siteDir, { recursive: true });
   fs.writeFileSync(path.join(siteDir, 'index.html'), html);
+  fs.writeFileSync(path.join(siteDir, 'changelog.html'), changelogHtml);
   fs.writeFileSync(
     path.join(siteDir, 'registry.json'),
     JSON.stringify(registry, null, 2) + '\n'
@@ -263,8 +371,8 @@ if (require.main === module) {
     for (const e of result.errors) console.error('error: ' + e);
     process.exit(1);
   }
-  console.log('site/index.html + site/registry.json generated (' +
+  console.log('site/index.html + site/changelog.html + site/registry.json generated (' +
     result.count + ' published entries)');
 }
 
-module.exports = { loadEntries, validateEntries, publishedEntries, build };
+module.exports = { loadEntries, validateEntries, publishedEntries, loadChangelog, build };
