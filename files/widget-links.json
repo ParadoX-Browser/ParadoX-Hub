@@ -1,0 +1,44 @@
+{
+  "format": "paradox-widget",
+  "formatVersion": 1,
+  "id": "widget-links",
+  "name": "リンク集（標準）",
+  "version": "1.0.0",
+  "author": "ParadoX contributors",
+  "description": "よく使うサイトへのリンク集です。",
+  "widgetType": "links",
+  "platforms": [
+    "windows",
+    "linux"
+  ],
+  "sizes": [
+    "1x1",
+    "2x1",
+    "1x2",
+    "2x2"
+  ],
+  "defaultSize": "2x1",
+  "settings": [
+    {
+      "key": "links",
+      "label": "リンク",
+      "type": "list",
+      "default": []
+    }
+  ],
+  "config": {
+    "links": [
+      {
+        "title": "Wikipedia",
+        "url": "https://ja.wikipedia.org/"
+      },
+      {
+        "title": "YouTube",
+        "url": "https://www.youtube.com/"
+      }
+    ]
+  },
+  "permissions": [],
+  "network": "none",
+  "license": "MIT"
+}

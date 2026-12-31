@@ -1,0 +1,61 @@
+name: ウィジェットの投稿
+description: ウィジェットをHubに載せる
+title: "[ウィジェット] "
+labels: ["submission", "widget"]
+body:
+  - type: input
+    id: name
+    attributes: {label: ウィジェット名}
+    validations: {required: true}
+  - type: dropdown
+    id: widgetType
+    attributes:
+      label: 種類
+      description: 本体組み込みの種類から選んでください。任意コードの実行はできません。外部通信が要るものは拡張機能で投稿してください。
+      options:
+        - clock（時計）
+        - calendar（カレンダー）
+        - memo（メモ）
+        - todo（今日の予定）
+        - stopwatch（ストップウォッチ）
+        - timer（タイマー）
+        - calculator（計算機）
+        - links（リンク集）
+        - search（検索ボックス）
+    validations: {required: true}
+  - type: textarea
+    id: desc
+    attributes: {label: 説明}
+    validations: {required: true}
+  - type: textarea
+    id: definition
+    attributes:
+      label: ウィジェット定義（JSON）
+      description: paradox-widget形式のJSONを貼るか、ファイルとして添付してください。形式はREADMEの「ウィジェットの投稿」を参照してください。
+    validations: {required: true}
+  - type: input
+    id: platforms
+    attributes:
+      label: 対応プラットフォーム
+      description: windows / linux / macos / android / ios から該当するものを書いてください。
+    validations: {required: true}
+  - type: input
+    id: sizes
+    attributes:
+      label: 対応サイズと既定サイズ
+      description: 1x1 / 2x1 / 1x2 / 2x2 から対応するものと、既定の1つを書いてください。
+    validations: {required: true}
+  - type: input
+    id: source
+    attributes: {label: ソースURL（任意）}
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: 確認
+      options:
+        - label: 投稿物は自分が権利を持つか、再配布可能なライセンスである
+          required: true
+        - label: 定義に任意コードや外部通信を含めていない
+          required: true
+        - label: 審査を経て掲載されること、掲載が保証されないことを理解した
+          required: true

@@ -1,0 +1,30 @@
+{
+  "addedAt": "2026-12-31",
+  "author": "ParadoX contributors",
+  "category": "widget",
+  "defaultSize": "2x1",
+  "description": "そのまま検索・移動ができます。",
+  "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/widget-search.json",
+  "id": "widget-search",
+  "license": "MIT",
+  "name": "検索ボックス（標準）",
+  "network": "none",
+  "paradoxRange": ">=1.0.1",
+  "permissions": [],
+  "platforms": [
+    "windows",
+    "linux"
+  ],
+  "sha256": "cff4a6aae1e960017a0c1108782dd4d5264c183d77b559e25b26cb6d69fb2dbf",
+  "sizes": [
+    "1x1",
+    "2x1",
+    "1x2",
+    "2x2"
+  ],
+  "status": "published",
+  "tier": "verified",
+  "updatedAt": "2026-12-31",
+  "version": "1.0.0",
+  "widgetType": "search"
+}

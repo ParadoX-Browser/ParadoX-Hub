@@ -1,0 +1,28 @@
+{
+  "format": "paradox-widget",
+  "formatVersion": 1,
+  "id": "widget-calculator",
+  "name": "計算機（標準）",
+  "version": "1.0.0",
+  "author": "ParadoX contributors",
+  "description": "四則演算と括弧が使えます。",
+  "widgetType": "calculator",
+  "platforms": [
+    "windows",
+    "linux"
+  ],
+  "sizes": [
+    "1x1",
+    "2x1",
+    "1x2",
+    "2x2"
+  ],
+  "defaultSize": "1x2",
+  "settings": [],
+  "config": {
+    "expr": ""
+  },
+  "permissions": [],
+  "network": "none",
+  "license": "MIT"
+}

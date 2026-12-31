@@ -1,0 +1,30 @@
+{
+  "addedAt": "2026-12-31",
+  "author": "ParadoX contributors",
+  "category": "widget",
+  "defaultSize": "2x1",
+  "description": "よく使うサイトへのリンク集です。",
+  "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/widget-links.json",
+  "id": "widget-links",
+  "license": "MIT",
+  "name": "リンク集（標準）",
+  "network": "none",
+  "paradoxRange": ">=1.0.1",
+  "permissions": [],
+  "platforms": [
+    "windows",
+    "linux"
+  ],
+  "sha256": "adea3af0c2a3c64083b17e717a52e9bfcb24e9a9c0a263cdb5979faa8e5afb91",
+  "sizes": [
+    "1x1",
+    "2x1",
+    "1x2",
+    "2x2"
+  ],
+  "status": "published",
+  "tier": "verified",
+  "updatedAt": "2026-12-31",
+  "version": "1.0.0",
+  "widgetType": "links"
+}

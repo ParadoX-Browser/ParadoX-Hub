@@ -1,0 +1,35 @@
+{
+  "format": "paradox-widget",
+  "formatVersion": 1,
+  "id": "widget-todo",
+  "name": "今日の予定（標準）",
+  "version": "1.0.0",
+  "author": "ParadoX contributors",
+  "description": "チェックリスト形式の予定です。",
+  "widgetType": "todo",
+  "platforms": [
+    "windows",
+    "linux"
+  ],
+  "sizes": [
+    "1x1",
+    "2x1",
+    "1x2",
+    "2x2"
+  ],
+  "defaultSize": "2x2",
+  "settings": [
+    {
+      "key": "items",
+      "label": "予定項目",
+      "type": "list",
+      "default": []
+    }
+  ],
+  "config": {
+    "items": []
+  },
+  "permissions": [],
+  "network": "none",
+  "license": "MIT"
+}

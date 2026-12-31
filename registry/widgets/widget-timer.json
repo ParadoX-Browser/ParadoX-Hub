@@ -1,0 +1,30 @@
+{
+  "addedAt": "2026-12-31",
+  "author": "ParadoX contributors",
+  "category": "widget",
+  "defaultSize": "1x1",
+  "description": "分を指定してカウントダウンします。",
+  "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/widget-timer.json",
+  "id": "widget-timer",
+  "license": "MIT",
+  "name": "タイマー（標準）",
+  "network": "none",
+  "paradoxRange": ">=1.0.1",
+  "permissions": [],
+  "platforms": [
+    "windows",
+    "linux"
+  ],
+  "sha256": "abb25765e71ad18c9ed6e852346f4be9f06d4d163478ad4c9ef9f56082c9f4c9",
+  "sizes": [
+    "1x1",
+    "2x1",
+    "1x2",
+    "2x2"
+  ],
+  "status": "published",
+  "tier": "verified",
+  "updatedAt": "2026-12-31",
+  "version": "1.0.0",
+  "widgetType": "timer"
+}

@@ -1,0 +1,35 @@
+{
+  "format": "paradox-widget",
+  "formatVersion": 1,
+  "id": "widget-calendar",
+  "name": "カレンダー（標準）",
+  "version": "1.0.0",
+  "author": "ParadoX contributors",
+  "description": "今月のカレンダーを表示します。",
+  "widgetType": "calendar",
+  "platforms": [
+    "windows",
+    "linux"
+  ],
+  "sizes": [
+    "1x1",
+    "2x1",
+    "1x2",
+    "2x2"
+  ],
+  "defaultSize": "1x1",
+  "settings": [
+    {
+      "key": "weekStart",
+      "label": "週の開始曜日",
+      "type": "select",
+      "default": 0
+    }
+  ],
+  "config": {
+    "weekStart": 0
+  },
+  "permissions": [],
+  "network": "none",
+  "license": "MIT"
+}

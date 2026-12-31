@@ -1,0 +1,35 @@
+{
+  "format": "paradox-widget",
+  "formatVersion": 1,
+  "id": "widget-timer",
+  "name": "タイマー（標準）",
+  "version": "1.0.0",
+  "author": "ParadoX contributors",
+  "description": "分を指定してカウントダウンします。",
+  "widgetType": "timer",
+  "platforms": [
+    "windows",
+    "linux"
+  ],
+  "sizes": [
+    "1x1",
+    "2x1",
+    "1x2",
+    "2x2"
+  ],
+  "defaultSize": "1x1",
+  "settings": [
+    {
+      "key": "minutes",
+      "label": "分数",
+      "type": "number",
+      "default": 5
+    }
+  ],
+  "config": {
+    "minutes": 5
+  },
+  "permissions": [],
+  "network": "none",
+  "license": "MIT"
+}

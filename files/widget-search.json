@@ -1,0 +1,35 @@
+{
+  "format": "paradox-widget",
+  "formatVersion": 1,
+  "id": "widget-search",
+  "name": "検索ボックス（標準）",
+  "version": "1.0.0",
+  "author": "ParadoX contributors",
+  "description": "そのまま検索・移動ができます。",
+  "widgetType": "search",
+  "platforms": [
+    "windows",
+    "linux"
+  ],
+  "sizes": [
+    "1x1",
+    "2x1",
+    "1x2",
+    "2x2"
+  ],
+  "defaultSize": "2x1",
+  "settings": [
+    {
+      "key": "engine",
+      "label": "検索エンジン",
+      "type": "select",
+      "default": "default"
+    }
+  ],
+  "config": {
+    "engine": "default"
+  },
+  "permissions": [],
+  "network": "none",
+  "license": "MIT"
+}

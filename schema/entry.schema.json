@@ -16,6 +16,7 @@
       "enum": [
         "derivative",
         "extension",
+        "widget",
         "language",
         "theme",
         "sync-server"
@@ -62,7 +63,8 @@
           "windows",
           "linux",
           "macos",
-          "android"
+          "android",
+          "ios"
         ]
       },
       "type": "array"
@@ -126,6 +128,41 @@
     },
     "registration": {
       "type": "string"
+    },
+    "widgetType": {
+      "enum": [
+        "clock",
+        "calendar",
+        "memo",
+        "todo",
+        "stopwatch",
+        "timer",
+        "calculator",
+        "links",
+        "search"
+      ],
+      "description": "ウィジェットの種類（本体組み込みの宣言的な型）。任意コードは受け付けない"
+    },
+    "sizes": {
+      "items": {
+        "enum": [
+          "1x1",
+          "2x1",
+          "1x2",
+          "2x2"
+        ]
+      },
+      "type": "array",
+      "description": "対応サイズ"
+    },
+    "defaultSize": {
+      "enum": [
+        "1x1",
+        "2x1",
+        "1x2",
+        "2x2"
+      ],
+      "description": "既定サイズ"
     }
   },
   "required": [

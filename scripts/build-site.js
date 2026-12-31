@@ -17,6 +17,7 @@ const root = path.join(__dirname, '..');
 const cats = [
   ['derivatives', 'derivative', '派生ブラウザ（血統ツリー）'],
   ['extensions', 'extension', '拡張機能'],
+  ['widgets', 'widget', 'ウィジェット'],
   ['languages', 'language', '言語ファイル'],
   ['themes', 'theme', 'テーマ・ユーザーCSS'],
   ['sync-servers', 'sync-server', '同期サーバー']
@@ -26,6 +27,13 @@ const TIERS = ['verified', 'community'];
 const STATUSES = ['published', 'pending-approval', 'unlisted'];
 const ID_RE = /^[a-z0-9][a-z0-9-]*$/;
 const SHA256_RE = /^[0-9a-f]{64}$/;
+/* ウィジェットは本体組み込みの型＋宣言的な設定だけを受け付ける。
+   任意コードの実行は拡張機能の担当で、ウィジェット定義には
+   コードを含められない（安全側に倒す）。 */
+const WIDGET_TYPES = ['clock', 'calendar', 'memo', 'todo', 'stopwatch',
+  'timer', 'calculator', 'links', 'search'];
+const WIDGET_SIZES = ['1x1', '2x1', '1x2', '2x2'];
+const PLATFORMS = ['windows', 'linux', 'macos', 'android', 'ios'];
 
 const esc = (s) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({
@@ -114,11 +122,41 @@ function validateEntries(entries, baseRoot) {
     if (e.sha256 != null && !SHA256_RE.test(String(e.sha256))) {
       errors.push(at + ': sha256 の形式が不正です');
     }
-    /* Published extensions are installed by the browser itself,
-       so the download must be https and pinned by SHA-256.
-       A zip hosted in this repo (files/) is also checked
-       against the recorded digest, so a stale hash cannot ship. */
-    if (e.category === 'extension' && e.status === 'published') {
+    if (e.platforms != null &&
+        (!Array.isArray(e.platforms) ||
+         e.platforms.some((p) => !PLATFORMS.includes(p)))) {
+      errors.push(at + ': platforms が不正です');
+    }
+    if (e.category === 'widget') {
+      if (!WIDGET_TYPES.includes(e.widgetType)) {
+        errors.push(at + ': widgetType が不正です: ' + e.widgetType);
+      }
+      if (!Array.isArray(e.sizes) || e.sizes.length === 0 ||
+          e.sizes.some((s) => !WIDGET_SIZES.includes(s))) {
+        errors.push(at + ': sizes は 1x1/2x1/1x2/2x2 の配列にしてください');
+      }
+      if (e.defaultSize != null &&
+          (!WIDGET_SIZES.includes(e.defaultSize) ||
+           (Array.isArray(e.sizes) && !e.sizes.includes(e.defaultSize)))) {
+        errors.push(at + ': defaultSize は sizes の中から選んでください');
+      }
+      if (!Array.isArray(e.platforms) || e.platforms.length === 0) {
+        errors.push(at + ': ウィジェットは platforms が必須です');
+      }
+      /* 宣言的な定義のみ。コード実行や外部通信を要するものは
+         拡張機能として投稿してもらう。 */
+      if (e.network != null && e.network !== 'none') {
+        errors.push(at + ': ウィジェットの network は none のみです' +
+          '（外部通信が要るものは拡張機能で投稿してください）');
+      }
+    }
+    /* Published extensions/widgets are installed by the browser
+       itself, so the download must be https and pinned by
+       SHA-256. A file hosted in this repo (files/) is also
+       checked against the recorded digest, so a stale hash
+       cannot ship. */
+    if ((e.category === 'extension' || e.category === 'widget') &&
+        e.status === 'published') {
       if (!e.version) errors.push(at + ': version がありません');
       let url = null;
       try {
@@ -127,10 +165,10 @@ function validateEntries(entries, baseRoot) {
         /* reported below */
       }
       if (!url || url.protocol !== 'https:') {
-        errors.push(at + ': published な拡張は https の download が必須です');
+        errors.push(at + ': published な拡張／ウィジェットは https の download が必須です');
       }
       if (!SHA256_RE.test(String(e.sha256 || ''))) {
-        errors.push(at + ': published な拡張は sha256 が必須です');
+        errors.push(at + ': published な拡張／ウィジェットは sha256 が必須です');
       }
       const local = url && /\/files\/([^/]+)$/.exec(url.pathname);
       if (local && SHA256_RE.test(String(e.sha256 || ''))) {
@@ -260,12 +298,17 @@ function build(baseRoot, now) {
       ? '<p>容量: ' + esc(e.capacity) + '</p>' : '';
     const registration = e.registration
       ? '<p>登録: ' + esc(e.registration) + '</p>' : '';
+    const widgetMeta = e.category === 'widget'
+      ? '<p>種類: ' + esc(e.widgetType) +
+        ' / サイズ: ' + esc((e.sizes || []).join('・')) +
+        (e.defaultSize ? '（既定 ' + esc(e.defaultSize) + '）' : '') +
+        ' / 対応: ' + esc((e.platforms || []).join('・')) + '</p>' : '';
     const source = e.source && e.source !== link
       ? '<p><a href="' + esc(e.source) + '">ソース</a></p>' : '';
     return '<article><h3>' + title + version + '</h3><p>' +
       esc(e.description) + '</p><p>作者: ' + esc(e.author) +
-      ' / ' + badge + '</p>' + perms + capacity + registration +
-      source + '</article>';
+      ' / ' + badge + '</p>' + widgetMeta + perms + capacity +
+      registration + source + '</article>';
   };
   /* Lineage tree: derivatives nest under their parent entry.
      Roots are entries with no parent (or a parent that is not
@@ -296,13 +339,25 @@ function build(baseRoot, now) {
   let sections = '';
   for (const [, category, label] of cats) {
     const list = published.filter((e) => e.category === category);
-    if (list.length === 0) continue;
+    /* ウィジェット置き場は、掲載が空でも投稿口として見せる。 */
+    if (list.length === 0 && category !== 'widget') continue;
     let body;
     if (category === 'derivative') {
       body = '<p>ParadoXから派生したブラウザの系譜です。' +
         '派生ブラウザは自分の名前とロゴを使い、' +
         '「ParadoXベース」であることを明記しています。</p>\n' +
         lineage(list);
+    } else if (category === 'widget') {
+      body = '<p>ホーム画面のタイルとして置けるウィジェットの置き場です。' +
+        '定義は本体組み込みの種類（時計・カレンダー・メモ・今日の予定・' +
+        'ストップウォッチ・タイマー・計算機・リンク集・検索ボックス）と' +
+        '宣言的な設定だけで構成され、任意のコードは実行されません。' +
+        '外部通信が要るものは拡張機能として投稿してください。' +
+        'ご自身のウィジェットを掲載したい場合は、' +
+        '<a href="https://github.com/ParadoX-Browser/ParadoX-Hub/issues/new?template=submit-widget.yml">' +
+        '投稿フォーム</a>からお知らせください。審査を経て掲載します。</p>\n' +
+        (list.length ? list.map(card).join('\n')
+          : '<p>まだ掲載がありません。最初の投稿をお待ちしています。</p>');
     } else if (category === 'sync-server') {
       body = '<p>同期サーバーは第三者も作ることができます。' +
         '同期データは端末側で暗号化してから送るため、' +
@@ -320,12 +375,12 @@ function build(baseRoot, now) {
   const html = '<!DOCTYPE html>\n<html lang="ja"><head><meta charset="utf-8">\n' +
     '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
     '<title>ParadoX Hub</title>' +
-    '<meta name="description" content="ParadoX の派生ブラウザ、拡張機能、言語ファイル、テーマ、同期サーバーが集まる場所です。">' +
+    '<meta name="description" content="ParadoX の派生ブラウザ、拡張機能、ウィジェット、言語ファイル、テーマ、同期サーバーが集まる場所です。">' +
     '<style>.lineage,.lineage ul{list-style:none;padding-left:1.2em}' +
     '.lineage{padding-left:0}.lineage li{border-left:2px solid #8b7fd4;' +
     'padding-left:1em;margin:.4em 0}</style>' +
     '</head><body>\n<h1>ParadoX Hub</h1>\n' +
-    '<p>派生ブラウザ、拡張機能、言語ファイル、テーマ、同期サーバーが集まる場所です。' +
+    '<p>派生ブラウザ、拡張機能、ウィジェット、言語ファイル、テーマ、同期サーバーが集まる場所です。' +
     '拡張機能は ParadoX の「…」→「拡張機能」から入れられます。</p>\n' +
     '<p><a href="changelog.html">アップデート履歴（何が変わったか）</a>／' +
     '<a href="https://paradox-browser.github.io/ParadoX/">ダウンロードページ</a></p>\n' +

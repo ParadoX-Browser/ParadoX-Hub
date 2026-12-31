@@ -1,0 +1,65 @@
+{
+  "format": "paradox-widget",
+  "formatVersion": 1,
+  "id": "widget-clock",
+  "name": "時計（標準）",
+  "version": "1.0.0",
+  "author": "ParadoX contributors",
+  "description": "時刻と日付を表示します。地域とアナログ表示を選べます。",
+  "widgetType": "clock",
+  "platforms": [
+    "windows",
+    "linux"
+  ],
+  "sizes": [
+    "1x1",
+    "2x1",
+    "1x2",
+    "2x2"
+  ],
+  "defaultSize": "1x1",
+  "settings": [
+    {
+      "key": "tz",
+      "label": "地域",
+      "type": "select",
+      "default": "local"
+    },
+    {
+      "key": "analog",
+      "label": "アナログ表示",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "key": "seconds",
+      "label": "秒表示",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "key": "hour12",
+      "label": "12時間表示",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "key": "showDate",
+      "label": "日付表示",
+      "type": "boolean",
+      "default": true
+    }
+  ],
+  "config": {
+    "tz": "local",
+    "analog": false,
+    "seconds": false,
+    "hour12": false,
+    "dial": "ticks",
+    "secondHand": true,
+    "showDate": true
+  },
+  "permissions": [],
+  "network": "none",
+  "license": "MIT"
+}

@@ -1,6 +1,6 @@
 # ParadoX Hub
 
-ParadoX を中心とした生態系の溜まり場です。派生ブラウザ、拡張機能、言語ファイル、テーマ・ユーザーCSS、同期サーバーが集まる場所です。
+ParadoX を中心とした生態系の溜まり場です。派生ブラウザ、拡張機能、ウィジェット、言語ファイル、テーマ・ユーザーCSS、同期サーバーが集まる場所です。
 
 ## 本体から入れる（拡張機能）
 
@@ -17,6 +17,7 @@ ParadoX の「…」→「拡張機能」を開くと、下に ParadoX Hub の�
 
 - **派生ブラウザ**（`registry/derivatives/`）— 作者の配布先へのリンク掲載。バイナリは預かりません。`parent` に親ブラウザの id を書くと、サイトでは血統ツリーとして系譜表示されます（本家 ParadoX は `parent: null`）
 - **拡張機能**（`registry/extensions/` + `files/`）— zip 投稿 → 審査 → 掲載。本体から直接入れられます
+- **ウィジェット**（`registry/widgets/` + `files/`）— ホーム画面のタイルとして置けるウィジェットの置き場です。定義は宣言的なJSONのみで、任意コードは実行されません（下記）
 - **言語ファイル**（`registry/languages/`）— JSON 形式（Pararel 共通）。実体はコミュニティ言語パック庫で配布し、ここには一覧を置きます
 - **テーマ・ユーザーCSS**（`registry/themes/`）— CSS とプレビュー画像
 - **同期サーバー**（`registry/sync-servers/`）— 使える同期サーバーのリストです。第三者もサーバーを作ることができます。同期データは端末側で暗号化してから送るため、運営者が中身を読むことはできません
@@ -27,7 +28,7 @@ ParadoX の「…」→「拡張機能」を開くと、下に ParadoX Hub の�
 
 誰でも投稿できます。ただし即時公開はされず、すべて審査待ちから始まります。
 
-1. Issue テンプレート（派生／拡張機能／言語ファイル／テーマ／同期サーバー）から投稿する。ファイルは Issue に添付してください
+1. Issue テンプレート（派生／拡張機能／ウィジェット／言語ファイル／テーマ／同期サーバー）から投稿する。ファイルは Issue に添付してください
 2. 開発者は Pull Request で直接追加しても構いません（下記）
 3. 審査を通ると `status` が `published` になり、サイトと本体の一覧に反映されます
 
@@ -47,6 +48,67 @@ ParadoX の「…」→「拡張機能」を開くと、下に ParadoX Hub の�
 5. 最初は `status: "pending-approval"` で出す。審査後に `published` へ変える
 
 更新のときは zip を差し替え、`version` と `sha256` と `updatedAt` を一緒に更新してください。
+
+### ウィジェットの投稿
+
+ウィジェットは、本体組み込みの種類と宣言的な設定だけで構成します。
+任意のコードは実行されず、外部通信もできません。
+コード実行や外部通信が要るものは、拡張機能として投稿してください。
+
+定義ファイルは `paradox-widget` 形式のJSONです（例は
+`files/widget-clock.json` 等の標準ウィジェット9種）。
+
+```json
+{
+  "format": "paradox-widget",
+  "formatVersion": 1,
+  "id": "widget-clock",
+  "name": "時計（標準）",
+  "version": "1.0.0",
+  "author": "ParadoX contributors",
+  "description": "時刻と日付を表示します。",
+  "widgetType": "clock",
+  "platforms": ["windows", "linux"],
+  "sizes": ["1x1", "2x1", "1x2", "2x2"],
+  "defaultSize": "1x1",
+  "settings": [
+    {"key": "tz", "label": "地域", "type": "select", "default": "local"}
+  ],
+  "config": {"tz": "local"},
+  "permissions": [],
+  "network": "none",
+  "license": "MIT"
+}
+```
+
+- `widgetType` は本体組み込みの9種
+  （`clock` 時計／`calendar` カレンダー／`memo` メモ／`todo` 今日の予定／
+  `stopwatch` ストップウォッチ／`timer` タイマー／`calculator` 計算機／
+  `links` リンク集／`search` 検索ボックス）から選びます
+- `platforms` は `windows` / `linux` / `macos` / `android` / `ios`、
+  `sizes` と `defaultSize` は `1x1` / `2x1` / `1x2` / `2x2` から選びます
+  （`defaultSize` は `sizes` の中から1つ）
+- `settings` は利用者が編集できる項目の宣言
+  （`key` / `label` / `type` / `default`）、`config` はその初期値です
+- `permissions` は空、`network` は `none` のみです
+  （検証でも弾かれます）
+- 投稿は Issue テンプレート「ウィジェットの投稿」から定義JSONを
+  添付するか、Pull Request で定義ファイルを `files/<id>.json` に置き、
+  `registry/widgets/<id>.json` を追加してください。`download` は
+  `https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/<id>.json`、
+  `sha256` は定義ファイルの SHA-256 です。拡張機能と同じく
+  `node scripts/build-site.js` の検証を通し、最初は
+  `status: "pending-approval"` で出してください。審査後に
+  `published` へ変えます
+- 本体側からHubのウィジェット一覧を取得して入れる導線は、
+  現時点では未実装です。レジストリJSON（`registry.json`）には
+  既存分類と同じ形で載るため、将来そのまま接続できます
+
+将来拡張として、十語帳・千問帳のようなWebアプリ由来の小さな部品
+（単語カード表示や問題出題など）を置ける形も検討しています。
+その場合も、任意コードをそのまま実行する形にはせず、
+宣言的な定義と権限・通信先の明示、審査を通す形を前提にします。
+現時点では未対応です。
 
 ## ルール
 
