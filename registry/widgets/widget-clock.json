@@ -7,6 +7,7 @@
   "description": "時刻と日付を表示します。地域とアナログ表示を選べます。",
   "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/widget-clock.json",
   "id": "widget-clock",
+  "icon": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/icons/widget-clock.png",
   "license": "MIT",
   "name": "時計（標準）",
   "network": "none",
@@ -25,6 +26,7 @@
     "2x2"
   ],
   "status": "published",
+  "summary": "時刻と日付を表示します。",
   "tier": "verified",
   "updatedAt": "2027-01-01",
   "version": "1.0.0",

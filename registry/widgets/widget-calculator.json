@@ -7,6 +7,7 @@
   "description": "四則演算と括弧が使えます。",
   "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/widget-calculator.json",
   "id": "widget-calculator",
+  "icon": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/icons/widget-calculator.png",
   "license": "MIT",
   "name": "計算機（標準）",
   "network": "none",
@@ -25,6 +26,7 @@
     "2x2"
   ],
   "status": "published",
+  "summary": "四則演算と括弧が使える計算機です。",
   "tier": "verified",
   "updatedAt": "2027-01-01",
   "version": "1.0.0",

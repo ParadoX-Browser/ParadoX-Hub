@@ -7,6 +7,7 @@
   "description": "分を指定してカウントダウンします。",
   "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/widget-timer.json",
   "id": "widget-timer",
+  "icon": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/icons/widget-timer.png",
   "license": "MIT",
   "name": "タイマー（標準）",
   "network": "none",
@@ -25,6 +26,7 @@
     "2x2"
   ],
   "status": "published",
+  "summary": "分を指定してカウントダウンします。",
   "tier": "verified",
   "updatedAt": "2027-01-01",
   "version": "1.0.0",

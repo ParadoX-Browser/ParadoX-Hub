@@ -6,6 +6,7 @@
   "description": "タブを離れてもYouTubeの再生が止まりにくくなります。画面オフ再生はOS側の制約で保証できません。",
   "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/paradox-youtube-background.zip",
   "id": "paradox-youtube-background",
+  "icon": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/icons/paradox-youtube-background.png",
   "license": "MIT",
   "name": "Darling Watching",
   "network": "通信しません。ページ側の可視性判定を上書きするだけです",
@@ -22,6 +23,7 @@
   ],
   "sha256": "e6061bc906f96f94d6459e2bc1cb29fbdd4ec81af07b7f979009a7b580e6aa75",
   "status": "published",
+  "summary": "タブを離れてもYouTubeの再生を続けやすくします。",
   "tier": "verified",
   "updatedAt": "2027-01-01",
   "version": "1.0.1"

@@ -7,6 +7,7 @@
   "description": "自由に書けるメモです。",
   "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/widget-memo.json",
   "id": "widget-memo",
+  "icon": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/icons/widget-memo.png",
   "license": "MIT",
   "name": "メモ（標準）",
   "network": "none",
@@ -25,6 +26,7 @@
     "2x2"
   ],
   "status": "published",
+  "summary": "自由に書けるメモです。",
   "tier": "verified",
   "updatedAt": "2027-01-01",
   "version": "1.0.0",

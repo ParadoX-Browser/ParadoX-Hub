@@ -7,6 +7,7 @@
   "description": "開始・停止・リセットができます。",
   "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/widget-stopwatch.json",
   "id": "widget-stopwatch",
+  "icon": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/icons/widget-stopwatch.png",
   "license": "MIT",
   "name": "ストップウォッチ（標準）",
   "network": "none",
@@ -25,6 +26,7 @@
     "2x2"
   ],
   "status": "published",
+  "summary": "開始・停止・リセットができるストップウォッチです。",
   "tier": "verified",
   "updatedAt": "2027-01-01",
   "version": "1.0.0",

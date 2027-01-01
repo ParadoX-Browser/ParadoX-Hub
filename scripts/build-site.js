@@ -114,6 +114,42 @@ function validateEntries(entries, baseRoot) {
         errors.push(at + ': published な同期サーバーは https の homepage が必須です');
       }
     }
+    /* summary はカードに出す短い概要、icon はカードの写真／
+       アイコン（https URL）。どちらも任意で、summary が無ければ
+       本体・サイトとも description を概要として使う。
+       Hub リポジトリ内 files/ を指す raw URL は実ファイルの
+       存在も照合する（リンク切れのまま掲載しない）。 */
+    const checkImageUrl = (value, field) => {
+      let url = null;
+      try { url = new URL(String(value)); } catch (_err) { /* below */ }
+      if (!url || url.protocol !== 'https:') {
+        errors.push(at + ': ' + field + ' は https の URL にしてください');
+        return;
+      }
+      if (url.hostname === 'raw.githubusercontent.com') {
+        const m = /^\/ParadoX-Browser\/ParadoX-Hub\/[^/]+\/(files\/.+)$/
+          .exec(url.pathname);
+        if (m) {
+          const rel = decodeURIComponent(m[1]);
+          if (!fs.existsSync(path.join(baseRoot, rel))) {
+            errors.push(at + ': ' + field + ' の ' + rel + ' がありません');
+          }
+        }
+      }
+    };
+    if (e.summary != null &&
+        (typeof e.summary !== 'string' || !e.summary.trim() ||
+         e.summary.length > 200)) {
+      errors.push(at + ': summary は200文字以内の文字列にしてください');
+    }
+    if (e.icon != null) checkImageUrl(e.icon, 'icon');
+    if (e.screenshots != null) {
+      if (!Array.isArray(e.screenshots)) {
+        errors.push(at + ': screenshots は https URL の配列にしてください');
+      } else {
+        e.screenshots.forEach((shot) => checkImageUrl(shot, 'screenshots'));
+      }
+    }
     if (e.permissions != null &&
         (!Array.isArray(e.permissions) ||
          e.permissions.some((p) => typeof p !== 'string'))) {
@@ -299,34 +335,74 @@ function build(baseRoot, now) {
   const history = [...changelog.entries].reverse();
   const published = publishedEntries(entries);
 
+  /* カード表示: 表面には写真（icon）・名前（大きな文字）・
+     概要（summary、無ければ description。小さな文字）だけを出し、
+     押すと詳細（説明全文・作者・バージョン・対応OS・監査状態・
+     審査区分・権限・通信申告・ライセンス・リンク・
+     スクリーンショット）が開きます。写真が無い掲載物は
+     名前の頭文字プレースホルダで崩れないようにします。 */
   const card = (e) => {
     const badge = e.tier === 'verified' ? '審査済み' : 'リンクのみ・自己責任';
     const auditBadge = e.audit === 'verified' ? '監査済み' : '未監査';
-    const link = e.download || e.homepage || e.source || '';
-    const title = link
-      ? '<a href="' + esc(link) + '">' + esc(e.name) + '</a>'
-      : esc(e.name);
-    const version = e.version ? ' v' + esc(e.version) : '';
-    const perms = e.permissions && e.permissions.length
-      ? '<p>権限: ' + esc(e.permissions.join(', ')) + '</p>' : '';
-    const capacity = e.capacity
-      ? '<p>容量: ' + esc(e.capacity) + '</p>' : '';
-    const registration = e.registration
-      ? '<p>登録: ' + esc(e.registration) + '</p>' : '';
+    const summaryText = (e.summary && e.summary.trim()) || e.description;
+    const initial = Array.from(String(e.name || '?').trim())[0] || '?';
+    const icon = '<span class="card-icon">' +
+      '<span class="card-icon-placeholder" aria-hidden="true">' +
+      esc(initial) + '</span>' +
+      (e.icon
+        ? '<img src="' + esc(e.icon) + '" alt="" loading="lazy" ' +
+          'onerror="this.remove()">'
+        : '') +
+      '</span>';
+    const row = (label, value) => value
+      ? '<tr><th>' + label + '</th><td>' + value + '</td></tr>' : '';
+    const links = [
+      e.download ? '<a href="' + esc(e.download) + '">ダウンロード</a>' : '',
+      e.homepage ? '<a href="' + esc(e.homepage) + '">公式ページ</a>' : '',
+      e.source ? '<a href="' + esc(e.source) + '">ソース</a>' : ''
+    ].filter(Boolean).join('／');
+    const shots = Array.isArray(e.screenshots) && e.screenshots.length
+      ? '<div class="screenshots">' + e.screenshots.map((shot) =>
+          '<img src="' + esc(shot) + '" alt="' + esc(e.name) +
+          ' のスクリーンショット" loading="lazy">').join('') + '</div>'
+      : '';
     const widgetMeta = e.category === 'widget'
-      ? '<p>種類: ' + esc(e.widgetType) +
-        ' / サイズ: ' + esc((e.sizes || []).join('・')) +
-        (e.defaultSize ? '（既定 ' + esc(e.defaultSize) + '）' : '') +
-        ' / 対応: ' + esc((e.platforms || []).join('・')) + '</p>' : '';
-    const source = e.source && e.source !== link
-      ? '<p><a href="' + esc(e.source) + '">ソース</a></p>' : '';
-    return '<article><h3>' + title + version + '</h3><p>' +
-      esc(e.description) + '</p><p>作者: ' + esc(e.author) +
-      ' / ' + badge + ' / ' + auditBadge +
-      (e.platforms && e.platforms.length
-        ? ' / 対応OS: ' + esc(e.platforms.join('・')) : '') +
-      '</p>' + widgetMeta + perms + capacity +
-      registration + source + '</article>';
+      ? row('種類', esc(e.widgetType)) +
+        row('サイズ', esc((e.sizes || []).join('・')) +
+          (e.defaultSize ? '（既定 ' + esc(e.defaultSize) + '）' : ''))
+      : '';
+    const detail = '<div class="card-detail">' +
+      '<p class="card-description">' + esc(e.description) + '</p>' +
+      '<table class="card-meta">' +
+      row('作者', esc(e.author)) +
+      row('バージョン', e.version ? 'v' + esc(e.version) : '') +
+      row('対応OS', e.platforms && e.platforms.length
+        ? esc(e.platforms.join('・')) : '') +
+      row('監査状態', auditBadge +
+        (e.auditAt ? '（' + esc(e.auditAt) + '）' : '') +
+        (e.auditNote ? ' ' + esc(e.auditNote) : '')) +
+      row('審査区分', badge) +
+      widgetMeta +
+      row('権限', e.permissions && e.permissions.length
+        ? esc(e.permissions.join(', ')) : '') +
+      row('通信申告', e.network ? esc(e.network) : '') +
+      row('ライセンス', e.license ? esc(e.license) : '') +
+      row('対応ParadoX', e.paradoxRange ? esc(e.paradoxRange) : '') +
+      row('ベース', e.baseVersion ? esc(e.baseVersion) : '') +
+      row('容量', e.capacity ? esc(e.capacity) : '') +
+      row('登録', e.registration ? esc(e.registration) : '') +
+      row('言語コード', e.code ? esc(e.code) : '') +
+      row('文字列数', e.strings != null ? esc(e.strings) : '') +
+      row('リンク', links) +
+      '</table>' + shots + '</div>';
+    const searchText = [e.name, summaryText, e.description, e.author, e.id]
+      .join(' ').toLowerCase();
+    return '<article class="card" data-search="' + esc(searchText) + '">' +
+      '<details><summary class="card-face">' + icon +
+      '<span class="card-name">' + esc(e.name) + '</span>' +
+      '<span class="card-summary">' + esc(summaryText) + '</span>' +
+      '<span class="card-more">詳細を見る</span>' +
+      '</summary>' + detail + '</details></article>';
   };
   /* Lineage tree: derivatives nest under their parent entry.
      Roots are entries with no parent (or a parent that is not
@@ -374,7 +450,7 @@ function build(baseRoot, now) {
         'ご自身のウィジェットを掲載したい場合は、' +
         '<a href="https://github.com/ParadoX-Browser/ParadoX-Hub/issues/new?template=submit-widget.yml">' +
         '投稿フォーム</a>からお知らせください。審査を経て掲載します。</p>\n' +
-        (list.length ? list.map(card).join('\n')
+        (list.length ? '<div class="cards">' + list.map(card).join('\n') + '</div>'
           : '<p>まだ掲載がありません。最初の投稿をお待ちしています。</p>');
     } else if (category === 'sync-server') {
       body = '<p>同期サーバーは第三者も作ることができます。' +
@@ -383,32 +459,107 @@ function build(baseRoot, now) {
         'ご自身のサーバーをこのリストへ追加したい場合は、' +
         '<a href="https://github.com/ParadoX-Browser/ParadoX-Hub/issues/new?template=submit-sync-server.yml">' +
         '投稿フォーム</a>からお知らせください。審査を経て掲載します。</p>\n' +
-        list.map(card).join('\n');
+        '<div class="cards">' + list.map(card).join('\n') + '</div>';
     } else {
-      body = list.map(card).join('\n');
+      body = '<div class="cards">' + list.map(card).join('\n') + '</div>';
     }
-    sections += '<section><h2>' + label + '（' + list.length +
-      '）</h2>\n' + body + '</section>\n';
+    sections += '<section class="category" data-category="' + category +
+      '"><h2>' + label + '（<span class="sec-count">' + list.length +
+      '</span>）</h2>\n' + body + '</section>\n';
   }
   const html = '<!DOCTYPE html>\n<html lang="ja"><head><meta charset="utf-8">\n' +
     '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
     '<title>ParadoX Hub</title>' +
     '<meta name="description" content="ParadoX の派生ブラウザ、拡張機能、ウィジェット、言語ファイル、テーマ、同期サーバーが集まる場所です。">' +
-    '<style>.lineage,.lineage ul{list-style:none;padding-left:1.2em}' +
+    '<style>' +
+    'body{font-family:system-ui,sans-serif;line-height:1.6;margin:1.5em auto;' +
+    'max-width:72em;padding:0 1em}' +
+    'h1{font-size:2rem}h2{font-size:1.5rem;margin-top:1.6em}' +
+    '.search{margin:1.2em 0}.search input{font-size:1rem;padding:.5em .8em;' +
+    'width:min(32em,100%);box-sizing:border-box;border:1px solid #8b7fd4;' +
+    'border-radius:.5em}.search-count{color:#555;font-size:.9rem}' +
+    '.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));' +
+    'gap:1em;align-items:start}' +
+    '.card{border:1px solid #c9c2e8;border-radius:.8em;overflow:hidden;' +
+    'background:#fff}' +
+    '.card-face{display:flex;flex-direction:column;gap:.35em;cursor:pointer;' +
+    'padding:1em;list-style:none}.card-face::-webkit-details-marker{display:none}' +
+    '.card-icon{position:relative;display:block;aspect-ratio:1/1;' +
+    'border-radius:.6em;overflow:hidden;background:linear-gradient(135deg,#7b6fd0,#4a7fd4)}' +
+    '.card-icon-placeholder{position:absolute;inset:0;display:flex;' +
+    'align-items:center;justify-content:center;color:#fff;font-size:4rem;' +
+    'font-weight:700}' +
+    '.card-icon img{position:absolute;inset:0;width:100%;height:100%;' +
+    'object-fit:cover}' +
+    '.card-name{font-size:1.4rem;font-weight:700;line-height:1.3}' +
+    '.card-summary{font-size:.9rem;color:#444;line-height:1.5}' +
+    '.card-more{font-size:.8rem;color:#5a4fb0}' +
+    '.card details[open] .card-more{display:none}' +
+    '.card-detail{padding:0 1em 1em;border-top:1px solid #e3def5}' +
+    '.card-description{font-size:.95rem}' +
+    '.card-meta{border-collapse:collapse;font-size:.85rem;color:#333}' +
+    '.card-meta th{text-align:left;vertical-align:top;padding:.15em .8em .15em 0;' +
+    'white-space:nowrap;color:#555;font-weight:600}' +
+    '.card-meta td{padding:.15em 0;word-break:break-word}' +
+    '.screenshots{display:flex;flex-wrap:wrap;gap:.5em;margin-top:.6em}' +
+    '.screenshots img{max-width:100%;border-radius:.5em}' +
+    '.lineage,.lineage ul{list-style:none;padding-left:1.2em}' +
     '.lineage{padding-left:0}.lineage li{border-left:2px solid #8b7fd4;' +
-    'padding-left:1em;margin:.4em 0}</style>' +
+    'padding-left:1em;margin:.4em 0}.lineage .card{max-width:22em}' +
+    '[hidden]{display:none!important}' +
+    '@media (prefers-color-scheme:dark){body{background:#16141f;color:#eee}' +
+    '.card{background:#221f33;border-color:#453f6e}.card-summary{color:#c9c4e0}' +
+    '.card-meta{color:#ddd}.card-meta th{color:#aaa}.card-more{color:#b3a8ff}' +
+    '.search-count{color:#aaa}.card-detail{border-top-color:#453f6e}}' +
+    '</style>' +
     '</head><body>\n<h1>ParadoX Hub</h1>\n' +
     '<p>派生ブラウザ、拡張機能、ウィジェット、言語ファイル、テーマ、同期サーバーが集まる場所です。' +
     '拡張機能は ParadoX の「…」→「拡張機能」から入れられます。</p>\n' +
     '<p><a href="changelog.html">アップデート履歴（何が変わったか）</a>／' +
     '<a href="https://paradox-browser.github.io/ParadoX/">ダウンロードページ</a></p>\n' +
+    '<div class="search"><label>検索 ' +
+    '<input type="search" id="hub-search" ' +
+    'placeholder="名前・概要・説明・作者で検索できます"></label> ' +
+    '<span class="search-count" id="hub-search-count" aria-live="polite"></span>' +
+    '<p id="hub-no-results" hidden>該当する掲載物がありません。' +
+    '別の言葉でお試しください。</p></div>\n' +
     (history.length
-      ? '<section><h2>アップデート履歴</h2>\n' +
+      ? '<section id="hub-history"><h2>アップデート履歴</h2>\n' +
         '<p>最新の更新です。過去の版も含めた一覧は' +
         '<a href="changelog.html">アップデート履歴ページ</a>にあります。</p>\n' +
         changelogArticle(history[0]) + '</section>\n'
       : '') +
-    sections + '</body></html>\n';
+    sections +
+    '<script>(function(){' +
+    'var input=document.getElementById("hub-search");' +
+    'var count=document.getElementById("hub-search-count");' +
+    'var none=document.getElementById("hub-no-results");' +
+    'var history=document.getElementById("hub-history");' +
+    'var cards=Array.prototype.slice.call(document.querySelectorAll(".card"));' +
+    'var sections=Array.prototype.slice.call(document.querySelectorAll("section.category"));' +
+    'function apply(){' +
+    'var q=input.value.trim().toLowerCase();' +
+    'var terms=q?q.split(/\\s+/):[];' +
+    'var shown=0;' +
+    'cards.forEach(function(card){' +
+    'var text=card.getAttribute("data-search")||"";' +
+    'var hit=terms.every(function(t){return text.indexOf(t)!==-1;});' +
+    'card.hidden=!hit;if(hit)shown++;});' +
+    'document.querySelectorAll(".lineage li").forEach(function(li){' +
+    'var any=Array.prototype.some.call(li.querySelectorAll(".card"),' +
+    'function(c){return !c.hidden;});li.hidden=!any;});' +
+    'sections.forEach(function(sec){' +
+    'var visible=Array.prototype.filter.call(' +
+    'sec.querySelectorAll(".card"),function(c){return !c.hidden;}).length;' +
+    'sec.hidden=visible===0;' +
+    'var badge=sec.querySelector(".sec-count");' +
+    'if(badge)badge.textContent=visible;});' +
+    'if(history)history.hidden=terms.length>0;' +
+    'none.hidden=shown!==0;' +
+    'count.textContent=terms.length?shown+"件が該当しました":' +
+    '"全"+cards.length+"件を掲載しています";}' +
+    'input.addEventListener("input",apply);apply();})();</script>\n' +
+    '</body></html>\n';
   const changelogHtml = '<!DOCTYPE html>\n<html lang="ja"><head><meta charset="utf-8">\n' +
     '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
     '<title>アップデート履歴 | ParadoX Hub</title>' +

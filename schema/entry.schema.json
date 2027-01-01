@@ -56,6 +56,12 @@
       "pattern": "^[a-z0-9][a-z0-9-]*$",
       "type": "string"
     },
+    "icon": {
+      "description": "カードの写真／アイコン画像の https URL（任意）。無ければ頭文字プレースホルダ表示",
+      "format": "uri",
+      "pattern": "^https://",
+      "type": "string"
+    },
     "license": {
       "type": "string"
     },
@@ -90,7 +96,10 @@
       "type": "boolean"
     },
     "screenshots": {
+      "description": "詳細に表示するスクリーンショットの https URL 配列（任意）",
       "items": {
+        "format": "uri",
+        "pattern": "^https://",
         "type": "string"
       },
       "type": "array"
@@ -113,6 +122,11 @@
     "strings": {
       "minimum": 0,
       "type": "integer"
+    },
+    "summary": {
+      "description": "カードに出す短い概要（任意、200文字以内）。無ければ description を概要として使う",
+      "maxLength": 200,
+      "type": "string"
     },
     "tier": {
       "enum": [

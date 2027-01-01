@@ -32,6 +32,16 @@ body:
   - type: input
     id: source
     attributes: {label: ソースURL（任意）}
+  - type: input
+    id: summary
+    attributes:
+      label: 概要（summary）
+      description: カードに出す短い概要を1文で書いてください（200文字以内）。省略した場合は説明文が概要として使われます。
+  - type: textarea
+    id: icon
+    attributes:
+      label: 写真／アイコン画像の添付
+      description: カードに表示する写真／アイコン画像（正方形推奨、PNG/JPEG）をこのIssueに添付してください。スクリーンショットがある場合はあわせて添付してください。省略した場合は名前の頭文字が表示されます。
   - type: checkboxes
     id: agree
     attributes:

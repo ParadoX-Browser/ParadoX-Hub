@@ -6,6 +6,7 @@
   "description": "クリックした要素を非表示にし、サイトごとに覚えます。通信の遮断はせず、見た目を消すだけです。",
   "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/paradox-ad-zapper.zip",
   "id": "paradox-ad-zapper",
+  "icon": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/icons/paradox-ad-zapper.png",
   "license": "MIT",
   "name": "GoodbyeAD",
   "network": "通信しません。すべてのサイト対象なのは、どのサイトの広告でも消せるようにするためです。ルールは端末内にだけ保存されます",
@@ -21,6 +22,7 @@
   ],
   "sha256": "1d64d96341c1f5a33d9945ef1d7c7f2f91013646e4b74645819c945d064822f1",
   "status": "published",
+  "summary": "クリックした広告などの要素を、見た目だけ消します。",
   "tier": "verified",
   "updatedAt": "2027-01-01",
   "version": "1.0.1"

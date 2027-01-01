@@ -7,6 +7,7 @@
   "description": "そのまま検索・移動ができます。",
   "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/widget-search.json",
   "id": "widget-search",
+  "icon": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/icons/widget-search.png",
   "license": "MIT",
   "name": "検索ボックス（標準）",
   "network": "none",
@@ -25,6 +26,7 @@
     "2x2"
   ],
   "status": "published",
+  "summary": "そのまま検索・移動ができます。",
   "tier": "verified",
   "updatedAt": "2027-01-01",
   "version": "1.0.0",

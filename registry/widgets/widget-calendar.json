@@ -7,6 +7,7 @@
   "description": "今月のカレンダーを表示します。",
   "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/widget-calendar.json",
   "id": "widget-calendar",
+  "icon": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/icons/widget-calendar.png",
   "license": "MIT",
   "name": "カレンダー（標準）",
   "network": "none",
@@ -25,6 +26,7 @@
     "2x2"
   ],
   "status": "published",
+  "summary": "今月のカレンダーを表示します。",
   "tier": "verified",
   "updatedAt": "2027-01-01",
   "version": "1.0.0",
