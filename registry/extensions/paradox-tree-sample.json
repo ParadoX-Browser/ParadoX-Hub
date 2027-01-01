@@ -3,24 +3,24 @@
   "audit": "verified",
   "author": "ParadoX contributors",
   "category": "extension",
-  "description": "ParadoX APIサンプル：ツリー表示と移動",
+  "description": "window.paradox APIの開発者向けデモです。ツリー表示と移動の実装例であり、一般向けの機能ではありません。",
   "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/paradox-tree-sample.zip",
   "id": "paradox-tree-sample",
   "license": "MIT",
-  "name": "ParadoX Tree Sample",
+  "name": "ParadoX Tree Sample（開発者向け）",
   "paradoxRange": ">=1.0.1",
   "permissions": [
     "paradoxRead",
     "paradoxWrite"
   ],
-  "sha256": "c4e415812753bd6576fb7e878398dec5b0cd422277348c48c13f8ad23d772262",
-  "status": "published",
-  "tier": "verified",
-  "updatedAt": "2027-01-01",
-  "version": "1.0.0",
   "platforms": [
     "windows",
     "linux",
     "android"
-  ]
+  ],
+  "sha256": "34ccd38c81b0c0b17215daff0f396ed7e6197e74adfe3c076acb73a7af617abd",
+  "status": "published",
+  "tier": "verified",
+  "updatedAt": "2027-01-01",
+  "version": "1.0.1"
 }
