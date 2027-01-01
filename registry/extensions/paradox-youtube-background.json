@@ -1,0 +1,28 @@
+{
+  "addedAt": "2027-01-01",
+  "audit": "verified",
+  "author": "ParadoX contributors",
+  "category": "extension",
+  "description": "タブを離れてもYouTubeの再生が止まりにくくなります。画面オフ再生はOS側の制約で保証できません。",
+  "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/paradox-youtube-background.zip",
+  "id": "paradox-youtube-background",
+  "license": "MIT",
+  "name": "YouTubeバックグラウンド再生",
+  "network": "通信しません。ページ側の可視性判定を上書きするだけです",
+  "paradoxRange": ">=1.0.1",
+  "permissions": [
+    "storage",
+    "https://www.youtube.com/*",
+    "https://m.youtube.com/*"
+  ],
+  "platforms": [
+    "windows",
+    "linux",
+    "android"
+  ],
+  "sha256": "9a313b63592eb7e974d42fbffc941785055848e46ec8225b6e680e01c44f7544",
+  "status": "published",
+  "tier": "verified",
+  "updatedAt": "2027-01-01",
+  "version": "1.0.0"
+}

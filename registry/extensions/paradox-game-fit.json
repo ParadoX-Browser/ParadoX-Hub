@@ -1,0 +1,27 @@
+{
+  "addedAt": "2027-01-01",
+  "audit": "verified",
+  "author": "ParadoX contributors",
+  "category": "extension",
+  "description": "ブラウザゲームの画面（最大のcanvas／ゲーム用iframe）を、縦横比を保ったままウィンドウいっぱいに合わせます。艦これ（DMM）基準です。",
+  "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/paradox-game-fit.zip",
+  "id": "paradox-game-fit",
+  "license": "MIT",
+  "name": "ブラウザゲー画面フィット",
+  "network": "通信しません。すべてのサイト対象なのは、DMM以外のブラウザゲームでも効くようにするためです",
+  "paradoxRange": ">=1.0.1",
+  "permissions": [
+    "storage",
+    "<all_urls>"
+  ],
+  "platforms": [
+    "windows",
+    "linux",
+    "android"
+  ],
+  "sha256": "9a01864f97820d22e5579439e8b488339ad2cff9ed49b4d7f5e1bb2b9041f2f8",
+  "status": "published",
+  "tier": "verified",
+  "updatedAt": "2027-01-01",
+  "version": "1.0.0"
+}

@@ -1,0 +1,28 @@
+{
+  "addedAt": "2027-01-01",
+  "audit": "verified",
+  "author": "ParadoX contributors",
+  "category": "extension",
+  "description": "YouTubeのショート動画（Shorts）の棚・項目・チップを非表示にします。",
+  "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/paradox-no-shorts.zip",
+  "id": "paradox-no-shorts",
+  "license": "MIT",
+  "name": "ショート動画非表示",
+  "network": "通信しません。CSS注入とチップの補助除去だけを行います",
+  "paradoxRange": ">=1.0.1",
+  "permissions": [
+    "storage",
+    "https://www.youtube.com/*",
+    "https://m.youtube.com/*"
+  ],
+  "platforms": [
+    "windows",
+    "linux",
+    "android"
+  ],
+  "sha256": "7fce9076869be8388344bc5e79275b74fc45350ad301e1c33e13240428e4ecd2",
+  "status": "published",
+  "tier": "verified",
+  "updatedAt": "2027-01-01",
+  "version": "1.0.0"
+}
