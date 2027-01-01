@@ -1,5 +1,6 @@
 {
   "addedAt": "2026-12-31",
+  "audit": "verified",
   "author": "ParadoX contributors",
   "category": "widget",
   "defaultSize": "1x1",
@@ -13,9 +14,10 @@
   "permissions": [],
   "platforms": [
     "windows",
-    "linux"
+    "linux",
+    "android"
   ],
-  "sha256": "abb25765e71ad18c9ed6e852346f4be9f06d4d163478ad4c9ef9f56082c9f4c9",
+  "sha256": "8d9881a4a7602e53d71e635e4952e6cd56b1177a923a933a01d996f175712544",
   "sizes": [
     "1x1",
     "2x1",
@@ -24,7 +26,7 @@
   ],
   "status": "published",
   "tier": "verified",
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "version": "1.0.0",
   "widgetType": "timer"
 }

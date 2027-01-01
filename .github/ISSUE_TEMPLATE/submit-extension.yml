@@ -17,6 +17,12 @@ body:
       label: ファイル
       description: 拡張機能のzipをこのIssueに添付してください。実行ファイル（exe/dll/so等）は含めないでください。
     validations: {required: true}
+  - type: input
+    id: platforms
+    attributes:
+      label: 対応OS
+      description: 対応するOSを決めて、windows / linux / macos / android / ios から該当するものをすべて書いてください。書かれていないOSでは未対応として表示され、インストールできません。
+    validations: {required: true}
   - type: textarea
     id: network
     attributes:
@@ -33,5 +39,5 @@ body:
       options:
         - label: 投稿物は自分が権利を持つか、再配布可能なライセンスである
           required: true
-        - label: 審査を経て掲載されること、掲載が保証されないことを理解した
+        - label: 審査を経て掲載されること、掲載が保証されないこと、運営の監査を受けるまでは未監査として警告付きで配布される場合があることを理解した
           required: true

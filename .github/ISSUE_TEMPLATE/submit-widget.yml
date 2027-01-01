@@ -36,8 +36,8 @@ body:
   - type: input
     id: platforms
     attributes:
-      label: 対応プラットフォーム
-      description: windows / linux / macos / android / ios から該当するものを書いてください。
+      label: 対応OS
+      description: 対応するOSを決めて、windows / linux / macos / android / ios から該当するものをすべて書いてください。書かれていないOSでは未対応として表示され、追加できません。
     validations: {required: true}
   - type: input
     id: sizes
@@ -57,5 +57,5 @@ body:
           required: true
         - label: 定義に任意コードや外部通信を含めていない
           required: true
-        - label: 審査を経て掲載されること、掲載が保証されないことを理解した
+        - label: 審査を経て掲載されること、掲載が保証されないこと、運営の監査を受けるまでは未監査として警告付きで配布される場合があることを理解した
           required: true

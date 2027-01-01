@@ -1,5 +1,6 @@
 {
   "addedAt": "2026-12-31",
+  "audit": "verified",
   "author": "ParadoX contributors",
   "category": "widget",
   "defaultSize": "1x1",
@@ -13,9 +14,10 @@
   "permissions": [],
   "platforms": [
     "windows",
-    "linux"
+    "linux",
+    "android"
   ],
-  "sha256": "06853bdbb62fdfc9c8540c45553fbdee68c59a4411f580d8b88ff4ca558e2c56",
+  "sha256": "9cb33745eeb7c906de93bb806efd5d0cd719f4a6fe66115a0c8294c147ccf4f9",
   "sizes": [
     "1x1",
     "2x1",
@@ -24,7 +26,7 @@
   ],
   "status": "published",
   "tier": "verified",
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "version": "1.0.0",
   "widgetType": "calendar"
 }

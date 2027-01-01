@@ -6,6 +6,20 @@
       "format": "date",
       "type": "string"
     },
+    "audit": {
+      "enum": [
+        "verified",
+        "unverified"
+      ],
+      "description": "運営の監査状態。verified=監査済み、unverified=未監査（ダウンロード時に警告）"
+    },
+    "auditAt": {
+      "format": "date",
+      "type": "string"
+    },
+    "auditNote": {
+      "type": "string"
+    },
     "author": {
       "type": "string"
     },

@@ -1,5 +1,6 @@
 {
   "addedAt": "2026-12-29",
+  "audit": "verified",
   "author": "ParadoX contributors",
   "category": "derivative",
   "description": "本家です。戻る／進むに「世界線」を入れ、戻って別ページへ進んでも元の分岐を失わないブラウザです。",

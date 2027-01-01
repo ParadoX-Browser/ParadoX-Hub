@@ -1,5 +1,6 @@
 {
   "addedAt": "2026-12-31",
+  "audit": "verified",
   "author": "ParadoX contributors",
   "category": "widget",
   "defaultSize": "1x1",
@@ -13,9 +14,10 @@
   "permissions": [],
   "platforms": [
     "windows",
-    "linux"
+    "linux",
+    "android"
   ],
-  "sha256": "34e14a0012c61e04fdd92c7e83f861657ac1a75ca36eac58441c6df157822f68",
+  "sha256": "68c0b45aaf23b36cb9a3d139809d216a8d2b29a730edd31ffce25888a2adc3f4",
   "sizes": [
     "1x1",
     "2x1",
@@ -24,7 +26,7 @@
   ],
   "status": "published",
   "tier": "verified",
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "version": "1.0.0",
   "widgetType": "stopwatch"
 }

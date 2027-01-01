@@ -1,5 +1,6 @@
 {
   "addedAt": "2026-12-31",
+  "audit": "verified",
   "author": "ParadoX contributors",
   "category": "widget",
   "defaultSize": "2x2",
@@ -13,9 +14,10 @@
   "permissions": [],
   "platforms": [
     "windows",
-    "linux"
+    "linux",
+    "android"
   ],
-  "sha256": "b405664ece246fc819c768140525232d04c67320339ba0a989671f45806ff10d",
+  "sha256": "a663b6917fe8d37e0f084da19bd457eee9421a2da78493069b257992839e0733",
   "sizes": [
     "1x1",
     "2x1",
@@ -24,7 +26,7 @@
   ],
   "status": "published",
   "tier": "verified",
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "version": "1.0.0",
   "widgetType": "todo"
 }

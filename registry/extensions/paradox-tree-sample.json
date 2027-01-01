@@ -1,5 +1,6 @@
 {
   "addedAt": "2026-12-24",
+  "audit": "verified",
   "author": "ParadoX contributors",
   "category": "extension",
   "description": "ParadoX APIサンプル：ツリー表示と移動",
@@ -15,6 +16,11 @@
   "sha256": "c4e415812753bd6576fb7e878398dec5b0cd422277348c48c13f8ad23d772262",
   "status": "published",
   "tier": "verified",
-  "updatedAt": "2026-12-26",
-  "version": "1.0.0"
+  "updatedAt": "2027-01-01",
+  "version": "1.0.0",
+  "platforms": [
+    "windows",
+    "linux",
+    "android"
+  ]
 }

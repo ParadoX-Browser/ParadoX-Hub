@@ -1,5 +1,6 @@
 {
   "addedAt": "2026-12-26",
+  "audit": "verified",
   "author": "ParadoX contributors",
   "category": "extension",
   "description": "書庫の項目をキーワード付きでDiscordへ（確認して送る）",
@@ -18,6 +19,11 @@
   "sha256": "daf28f649caa9418dd1197c3e956e1c08bbd93bf6625f24a7f9f2ea632f83993",
   "status": "published",
   "tier": "verified",
-  "updatedAt": "2026-12-26",
-  "version": "1.0.0"
+  "updatedAt": "2027-01-01",
+  "version": "1.0.0",
+  "platforms": [
+    "windows",
+    "linux",
+    "android"
+  ]
 }

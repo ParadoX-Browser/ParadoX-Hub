@@ -127,6 +127,20 @@ function validateEntries(entries, baseRoot) {
          e.platforms.some((p) => !PLATFORMS.includes(p)))) {
       errors.push(at + ': platforms が不正です');
     }
+    /* 対応OSは投稿者が決める。拡張／ウィジェットは必須で、
+       本体は自分のOSを含まないものを未対応として扱う。 */
+    if ((e.category === 'extension' || e.category === 'widget') &&
+        (!Array.isArray(e.platforms) || e.platforms.length === 0)) {
+      errors.push(at + ': 拡張／ウィジェットは対応OS（platforms）が必須です');
+    }
+    /* 監査状態は全エントリ必須。未監査は本体がダウンロード時に
+       警告を出す。 */
+    if (e.audit !== 'verified' && e.audit !== 'unverified') {
+      errors.push(at + ': audit は verified / unverified のどちらかが必要です');
+    }
+    if (e.auditAt != null && !/^\d{4}-\d{2}-\d{2}$/.test(String(e.auditAt))) {
+      errors.push(at + ': auditAt は YYYY-MM-DD で書いてください');
+    }
     if (e.category === 'widget') {
       if (!WIDGET_TYPES.includes(e.widgetType)) {
         errors.push(at + ': widgetType が不正です: ' + e.widgetType);
@@ -287,6 +301,7 @@ function build(baseRoot, now) {
 
   const card = (e) => {
     const badge = e.tier === 'verified' ? '審査済み' : 'リンクのみ・自己責任';
+    const auditBadge = e.audit === 'verified' ? '監査済み' : '未監査';
     const link = e.download || e.homepage || e.source || '';
     const title = link
       ? '<a href="' + esc(link) + '">' + esc(e.name) + '</a>'
@@ -307,7 +322,10 @@ function build(baseRoot, now) {
       ? '<p><a href="' + esc(e.source) + '">ソース</a></p>' : '';
     return '<article><h3>' + title + version + '</h3><p>' +
       esc(e.description) + '</p><p>作者: ' + esc(e.author) +
-      ' / ' + badge + '</p>' + widgetMeta + perms + capacity +
+      ' / ' + badge + ' / ' + auditBadge +
+      (e.platforms && e.platforms.length
+        ? ' / 対応OS: ' + esc(e.platforms.join('・')) : '') +
+      '</p>' + widgetMeta + perms + capacity +
       registration + source + '</article>';
   };
   /* Lineage tree: derivatives nest under their parent entry.

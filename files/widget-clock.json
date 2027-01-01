@@ -9,7 +9,8 @@
   "widgetType": "clock",
   "platforms": [
     "windows",
-    "linux"
+    "linux",
+    "android"
   ],
   "sizes": [
     "1x1",

@@ -24,6 +24,33 @@ ParadoX の「…」→「拡張機能」を開くと、下に ParadoX Hub の�
 
 掲載は「審査済み（verified）」と「リンクのみ・自己責任（community）」の2段階です。
 
+## 対応OSと監査状態
+
+拡張機能とウィジェットは、投稿者が対応OS（`platforms`:
+`windows` / `linux` / `macos` / `android` / `ios`）を決めて書いてください。
+本体は、自分のOSが含まれていないものを「この端末では未対応」と表示し、
+インストール／追加しません。対応OSにAndroidを含むものが優先表示されます。
+
+各掲載物には運営の監査状態（`audit`）が付きます。
+
+- `audit: "verified"`（監査済み）: 運営が中身を確認し、安全だと判断したもの。
+  本体からはそのままダウンロードできます
+- `audit: "unverified"`（未監査）: まだ監査を受けていないもの。
+  本体でダウンロードする際に警告が表示され、利用者が明示的に同意した場合だけ進みます
+
+投稿直後は原則として未監査です。監査では次の点を確認します。
+
+- 掲載ファイルの SHA-256 がレジストリの記録と一致すること
+  （本体もダウンロード時に必ず照合します。監査状態にかかわらず省略されません）
+- 申告された権限・対象サイトと、実際のコードが使っている権限・通信先が一致すること
+- 外部通信の送信先と内容が申告どおりで、利用者のデータが無断で送られていないこと
+- 難読化や実行ファイルの同梱がなく、中身を確認できる形であること
+- 説明文と実際の動作が食い違っていないこと
+
+監査の結果は `audit` に反映し、必要に応じて `auditAt`（監査日）と
+`auditNote`（メモ）を残します。問題が見つかった場合は掲載を取り消すか、
+未監査へ戻します。
+
 ## 投稿方法
 
 誰でも投稿できます。ただし即時公開はされず、すべて審査待ちから始まります。
@@ -39,7 +66,9 @@ ParadoX の「…」→「拡張機能」を開くと、下に ParadoX Hub の�
 2. `registry/extensions/<id>.json` を追加する。形式は既存エントリと
    `schema/entry.schema.json` を参照。`download` は
    `https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/<id>.zip`、
-   `permissions` には manifest の権限と対象サイトをそのまま書く
+   `permissions` には manifest の権限と対象サイトをそのまま書き、
+   `platforms` に対応OSを決めて書く（必須）。`audit` は投稿時点では
+   `"unverified"` とし、運営の監査後に `"verified"` へ変える
 3. `sha256` に zip の SHA-256 を書く:
    `sha256sum files/<id>.zip`（Windows は `certutil -hashfile files\<id>.zip SHA256`）
 4. `node scripts/build-site.js` が通ることを確認する
@@ -68,7 +97,7 @@ ParadoX の「…」→「拡張機能」を開くと、下に ParadoX Hub の�
   "author": "ParadoX contributors",
   "description": "時刻と日付を表示します。",
   "widgetType": "clock",
-  "platforms": ["windows", "linux"],
+  "platforms": ["windows", "linux", "android"],
   "sizes": ["1x1", "2x1", "1x2", "2x2"],
   "defaultSize": "1x1",
   "settings": [
@@ -85,7 +114,9 @@ ParadoX の「…」→「拡張機能」を開くと、下に ParadoX Hub の�
   （`clock` 時計／`calendar` カレンダー／`memo` メモ／`todo` 今日の予定／
   `stopwatch` ストップウォッチ／`timer` タイマー／`calculator` 計算機／
   `links` リンク集／`search` 検索ボックス）から選びます
-- `platforms` は `windows` / `linux` / `macos` / `android` / `ios`、
+- `platforms` は対応OSを決めて `windows` / `linux` / `macos` / `android` / `ios`
+  から選びます（定義ファイルとレジストリの両方に書きます。
+  書かれていないOSでは未対応として表示され、追加できません）、
   `sizes` と `defaultSize` は `1x1` / `2x1` / `1x2` / `2x2` から選びます
   （`defaultSize` は `sizes` の中から1つ）
 - `settings` は利用者が編集できる項目の宣言
@@ -100,9 +131,10 @@ ParadoX の「…」→「拡張機能」を開くと、下に ParadoX Hub の�
   `node scripts/build-site.js` の検証を通し、最初は
   `status: "pending-approval"` で出してください。審査後に
   `published` へ変えます
-- 本体側からHubのウィジェット一覧を取得して入れる導線は、
-  現時点では未実装です。レジストリJSON（`registry.json`）には
-  既存分類と同じ形で載るため、将来そのまま接続できます
+- Android版では、ホームの＋タイル→ウィジェット→「Hubから追加」で
+  一覧を取得して追加できます。対応OSにAndroidを含むものが優先表示され、
+  定義はSHA-256検証後に使われます。未監査のものは警告ダイアログで
+  同意した場合だけ追加できます。PC版の導線は今後の対応です
 
 将来拡張として、十語帳・千問帳のようなWebアプリ由来の小さな部品
 （単語カード表示や問題出題など）を置ける形も検討しています。
