@@ -7,7 +7,7 @@
   "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/paradox-youtube-background.zip",
   "id": "paradox-youtube-background",
   "license": "MIT",
-  "name": "YouTubeバックグラウンド再生",
+  "name": "Darling Watching",
   "network": "通信しません。ページ側の可視性判定を上書きするだけです",
   "paradoxRange": ">=1.0.1",
   "permissions": [
@@ -20,9 +20,9 @@
     "linux",
     "android"
   ],
-  "sha256": "9a313b63592eb7e974d42fbffc941785055848e46ec8225b6e680e01c44f7544",
+  "sha256": "e6061bc906f96f94d6459e2bc1cb29fbdd4ec81af07b7f979009a7b580e6aa75",
   "status": "published",
   "tier": "verified",
   "updatedAt": "2027-01-01",
-  "version": "1.0.0"
+  "version": "1.0.1"
 }

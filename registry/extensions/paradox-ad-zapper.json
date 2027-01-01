@@ -7,7 +7,7 @@
   "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/paradox-ad-zapper.zip",
   "id": "paradox-ad-zapper",
   "license": "MIT",
-  "name": "広告消し",
+  "name": "GoodbyeAD",
   "network": "通信しません。すべてのサイト対象なのは、どのサイトの広告でも消せるようにするためです。ルールは端末内にだけ保存されます",
   "paradoxRange": ">=1.0.1",
   "permissions": [
@@ -19,9 +19,9 @@
     "linux",
     "android"
   ],
-  "sha256": "8e9484239c3d0a4103c07b6e4e574f053800270323e090ec06bd1cdd2cbd149e",
+  "sha256": "1d64d96341c1f5a33d9945ef1d7c7f2f91013646e4b74645819c945d064822f1",
   "status": "published",
   "tier": "verified",
   "updatedAt": "2027-01-01",
-  "version": "1.0.0"
+  "version": "1.0.1"
 }

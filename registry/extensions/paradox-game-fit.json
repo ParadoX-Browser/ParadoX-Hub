@@ -7,7 +7,7 @@
   "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/paradox-game-fit.zip",
   "id": "paradox-game-fit",
   "license": "MIT",
-  "name": "ブラウザゲー画面フィット",
+  "name": "艦ふぃっと",
   "network": "通信しません。すべてのサイト対象なのは、DMM以外のブラウザゲームでも効くようにするためです",
   "paradoxRange": ">=1.0.1",
   "permissions": [
@@ -19,9 +19,9 @@
     "linux",
     "android"
   ],
-  "sha256": "9a01864f97820d22e5579439e8b488339ad2cff9ed49b4d7f5e1bb2b9041f2f8",
+  "sha256": "2f62b05e1753ebbbd7a072956e0af8dcdcaf73009c9064de9c25d4a1c947a676",
   "status": "published",
   "tier": "verified",
   "updatedAt": "2027-01-01",
-  "version": "1.0.0"
+  "version": "1.0.1"
 }
