@@ -21,10 +21,10 @@
     "android",
     "ios"
   ],
-  "sha256": "90ffc009035dcc670c9a70e8760c9d8c9698b21b785bc70ffc891724f2c827e7",
+  "sha256": "18fb6b034bbadfd08183f6d81cb3e125f42cdc0843410fd97d9e0496a5de3fbb",
   "status": "published",
   "summary": "ブラウザゲームの画面をウィンドウいっぱいに合わせます。",
   "tier": "verified",
   "updatedAt": "2027-01-02",
-  "version": "1.0.2"
+  "version": "1.0.3"
 }
