@@ -6,17 +6,19 @@
   "defaultSize": "1x1",
   "description": "時刻と日付を表示します。地域とアナログ表示を選べます。",
   "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/widget-clock.json",
-  "id": "widget-clock",
   "icon": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/icons/widget-clock.png",
+  "id": "widget-clock",
   "license": "MIT",
   "name": "時計（標準）",
   "network": "none",
+  "origin": "official",
   "paradoxRange": ">=1.0.1",
   "permissions": [],
   "platforms": [
     "windows",
     "linux",
-    "android"
+    "android",
+    "ios"
   ],
   "sha256": "d32a62b5918d3a5c2e68b458fa406affb48785ff2d353d7ee03448062580b9cc",
   "sizes": [
@@ -28,7 +30,7 @@
   "status": "published",
   "summary": "時刻と日付を表示します。",
   "tier": "verified",
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-02",
   "version": "1.0.0",
   "widgetType": "clock"
 }

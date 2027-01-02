@@ -6,17 +6,19 @@
   "defaultSize": "1x1",
   "description": "開始・停止・リセットができます。",
   "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/widget-stopwatch.json",
-  "id": "widget-stopwatch",
   "icon": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/icons/widget-stopwatch.png",
+  "id": "widget-stopwatch",
   "license": "MIT",
   "name": "ストップウォッチ（標準）",
   "network": "none",
+  "origin": "official",
   "paradoxRange": ">=1.0.1",
   "permissions": [],
   "platforms": [
     "windows",
     "linux",
-    "android"
+    "android",
+    "ios"
   ],
   "sha256": "68c0b45aaf23b36cb9a3d139809d216a8d2b29a730edd31ffce25888a2adc3f4",
   "sizes": [
@@ -28,7 +30,7 @@
   "status": "published",
   "summary": "開始・停止・リセットができるストップウォッチです。",
   "tier": "verified",
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-02",
   "version": "1.0.0",
   "widgetType": "stopwatch"
 }

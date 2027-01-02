@@ -6,17 +6,19 @@
   "defaultSize": "1x2",
   "description": "四則演算と括弧が使えます。",
   "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/widget-calculator.json",
-  "id": "widget-calculator",
   "icon": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/icons/widget-calculator.png",
+  "id": "widget-calculator",
   "license": "MIT",
   "name": "計算機（標準）",
   "network": "none",
+  "origin": "official",
   "paradoxRange": ">=1.0.1",
   "permissions": [],
   "platforms": [
     "windows",
     "linux",
-    "android"
+    "android",
+    "ios"
   ],
   "sha256": "931e24ed3fc4ade0eba1358a9074285c12bd29faeb9b6ebb2391713141ccd315",
   "sizes": [
@@ -28,7 +30,7 @@
   "status": "published",
   "summary": "四則演算と括弧が使える計算機です。",
   "tier": "verified",
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-02",
   "version": "1.0.0",
   "widgetType": "calculator"
 }

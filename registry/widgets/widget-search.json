@@ -6,17 +6,19 @@
   "defaultSize": "2x1",
   "description": "そのまま検索・移動ができます。",
   "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/widget-search.json",
-  "id": "widget-search",
   "icon": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/icons/widget-search.png",
+  "id": "widget-search",
   "license": "MIT",
   "name": "検索ボックス（標準）",
   "network": "none",
+  "origin": "official",
   "paradoxRange": ">=1.0.1",
   "permissions": [],
   "platforms": [
     "windows",
     "linux",
-    "android"
+    "android",
+    "ios"
   ],
   "sha256": "4e0f9b4f760a111b861e8e051c821cc84b81f842d512aa0efab0f95b33f82c41",
   "sizes": [
@@ -28,7 +30,7 @@
   "status": "published",
   "summary": "そのまま検索・移動ができます。",
   "tier": "verified",
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-02",
   "version": "1.0.0",
   "widgetType": "search"
 }

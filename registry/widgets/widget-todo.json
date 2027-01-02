@@ -6,17 +6,19 @@
   "defaultSize": "2x2",
   "description": "チェックリスト形式の予定です。",
   "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/widget-todo.json",
-  "id": "widget-todo",
   "icon": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/icons/widget-todo.png",
+  "id": "widget-todo",
   "license": "MIT",
   "name": "今日の予定（標準）",
   "network": "none",
+  "origin": "official",
   "paradoxRange": ">=1.0.1",
   "permissions": [],
   "platforms": [
     "windows",
     "linux",
-    "android"
+    "android",
+    "ios"
   ],
   "sha256": "a663b6917fe8d37e0f084da19bd457eee9421a2da78493069b257992839e0733",
   "sizes": [
@@ -28,7 +30,7 @@
   "status": "published",
   "summary": "チェックリスト形式の今日の予定です。",
   "tier": "verified",
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-02",
   "version": "1.0.0",
   "widgetType": "todo"
 }

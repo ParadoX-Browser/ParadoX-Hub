@@ -6,17 +6,19 @@
   "defaultSize": "1x1",
   "description": "今月のカレンダーを表示します。",
   "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/widget-calendar.json",
-  "id": "widget-calendar",
   "icon": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/icons/widget-calendar.png",
+  "id": "widget-calendar",
   "license": "MIT",
   "name": "カレンダー（標準）",
   "network": "none",
+  "origin": "official",
   "paradoxRange": ">=1.0.1",
   "permissions": [],
   "platforms": [
     "windows",
     "linux",
-    "android"
+    "android",
+    "ios"
   ],
   "sha256": "9cb33745eeb7c906de93bb806efd5d0cd719f4a6fe66115a0c8294c147ccf4f9",
   "sizes": [
@@ -28,7 +30,7 @@
   "status": "published",
   "summary": "今月のカレンダーを表示します。",
   "tier": "verified",
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-02",
   "version": "1.0.0",
   "widgetType": "calendar"
 }

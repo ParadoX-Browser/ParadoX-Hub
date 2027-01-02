@@ -6,17 +6,19 @@
   "defaultSize": "2x1",
   "description": "よく使うサイトへのリンク集です。",
   "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/widget-links.json",
-  "id": "widget-links",
   "icon": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/icons/widget-links.png",
+  "id": "widget-links",
   "license": "MIT",
   "name": "リンク集（標準）",
   "network": "none",
+  "origin": "official",
   "paradoxRange": ">=1.0.1",
   "permissions": [],
   "platforms": [
     "windows",
     "linux",
-    "android"
+    "android",
+    "ios"
   ],
   "sha256": "071768e74773334c7a7dbfa403c5834e2175d64c767f711a55dd15ba888ad396",
   "sizes": [
@@ -28,7 +30,7 @@
   "status": "published",
   "summary": "よく使うサイトへのリンク集です。",
   "tier": "verified",
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-02",
   "version": "1.0.0",
   "widgetType": "links"
 }

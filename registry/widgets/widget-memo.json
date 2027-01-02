@@ -6,17 +6,19 @@
   "defaultSize": "1x1",
   "description": "自由に書けるメモです。",
   "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/widget-memo.json",
-  "id": "widget-memo",
   "icon": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/icons/widget-memo.png",
+  "id": "widget-memo",
   "license": "MIT",
   "name": "メモ（標準）",
   "network": "none",
+  "origin": "official",
   "paradoxRange": ">=1.0.1",
   "permissions": [],
   "platforms": [
     "windows",
     "linux",
-    "android"
+    "android",
+    "ios"
   ],
   "sha256": "96ffbb8f05ef026a4d01405577f7ad5c4a0cb708cd89591c06d354da4c49ecaf",
   "sizes": [
@@ -28,7 +30,7 @@
   "status": "published",
   "summary": "自由に書けるメモです。",
   "tier": "verified",
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-02",
   "version": "1.0.0",
   "widgetType": "memo"
 }
