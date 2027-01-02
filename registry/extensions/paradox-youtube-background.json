@@ -3,13 +3,13 @@
   "audit": "verified",
   "author": "ParadoX contributors",
   "category": "extension",
-  "description": "タブを離れてもYouTubeの再生が止まりにくくなります。画面オフ再生はOS側の制約で保証できません。",
+  "description": "タブを離れると、再生中のYouTube動画をピクチャインピクチャの小窓で再生し続けます。タブに戻ると小窓は閉じて元のプレイヤーへ戻ります。PiPが使えない環境では背景再生へ切り替わります。画面オフ再生はOS側の制約で保証できません。",
   "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/paradox-youtube-background.zip",
   "icon": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/icons/paradox-youtube-background.png",
   "id": "paradox-youtube-background",
   "license": "MIT",
   "name": "Darling Watching",
-  "network": "通信しません。ページ側の可視性判定を上書きするだけです",
+  "network": "通信しません。動画のピクチャインピクチャを操作するだけです",
   "paradoxRange": ">=1.0.1",
   "permissions": [
     "storage",
@@ -22,10 +22,10 @@
     "android",
     "ios"
   ],
-  "sha256": "3fe1e441901d686659b05f1799b10d44bc1fec083b32dc1fc2c14695b2022026",
+  "sha256": "2d860f4dd1621edec8b4ead82bd17b645c99f111766adde7b8b0ee7053040167",
   "status": "published",
-  "summary": "タブを離れてもYouTubeの再生を続けやすくします。",
+  "summary": "タブを離れるとYouTubeの動画を小窓（PiP）で再生し続けます。",
   "tier": "verified",
   "updatedAt": "2027-01-02",
-  "version": "1.0.2"
+  "version": "1.1.0"
 }
