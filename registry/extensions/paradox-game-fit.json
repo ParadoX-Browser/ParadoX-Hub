@@ -5,8 +5,8 @@
   "category": "extension",
   "description": "ブラウザゲームの画面（最大のcanvas／ゲーム用iframe）を、縦横比を保ったままウィンドウいっぱいに合わせます。艦これ（DMM）基準です。",
   "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/paradox-game-fit.zip",
-  "id": "paradox-game-fit",
   "icon": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/icons/paradox-game-fit.png",
+  "id": "paradox-game-fit",
   "license": "MIT",
   "name": "艦ふぃっと",
   "network": "通信しません。すべてのサイト対象なのは、DMM以外のブラウザゲームでも効くようにするためです",
@@ -18,12 +18,13 @@
   "platforms": [
     "windows",
     "linux",
-    "android"
+    "android",
+    "ios"
   ],
-  "sha256": "2f62b05e1753ebbbd7a072956e0af8dcdcaf73009c9064de9c25d4a1c947a676",
+  "sha256": "90ffc009035dcc670c9a70e8760c9d8c9698b21b785bc70ffc891724f2c827e7",
   "status": "published",
   "summary": "ブラウザゲームの画面をウィンドウいっぱいに合わせます。",
   "tier": "verified",
-  "updatedAt": "2027-01-01",
-  "version": "1.0.1"
+  "updatedAt": "2027-01-02",
+  "version": "1.0.2"
 }

@@ -5,8 +5,8 @@
   "category": "extension",
   "description": "書庫の項目をキーワード付きでDiscordへ送ります（確認してから送ります）。",
   "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/paradox-discord-archive.zip",
-  "id": "paradox-discord-archive",
   "icon": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/icons/paradox-discord-archive.png",
+  "id": "paradox-discord-archive",
   "license": "MIT",
   "name": "Discorder",
   "network": "ユーザーが設定したDiscord Webhookへ、プレビュー確認した書庫項目だけを送る",
@@ -20,12 +20,13 @@
   "platforms": [
     "windows",
     "linux",
-    "android"
+    "android",
+    "ios"
   ],
-  "sha256": "b60d9ef695ea9874cd3e31f57c5ade2252e273188315947a2beda172a6749b5a",
+  "sha256": "09810d5ffccfbdc7027c83636f269abbad0c36a8436b33e10961809e089bb781",
   "status": "published",
   "summary": "書庫の項目を確認してからDiscordへ送ります。",
   "tier": "verified",
-  "updatedAt": "2027-01-01",
-  "version": "1.0.1"
+  "updatedAt": "2027-01-02",
+  "version": "1.0.2"
 }

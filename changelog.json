@@ -510,6 +510,32 @@
         "Windows版はzipを展開して ParadoX.exe を実行してください。署名なしのため、SmartScreenの警告が出る場合があります。Linux版は flatpak install --user ParadoX-L1.1.0-x86_64.flatpak でインストールしてください。",
         "本ソフトウェアはAIを使用して開発しています。個人開発のため、セキュリティ更新が遅れる可能性があります。ソースコードはMITライセンスです（キャラクター・ロゴ画像は対象外です）。"
       ]
+    },
+    {
+      "version": "拡張機能",
+      "date": "2027-01-02",
+      "platforms": [
+        "Windows",
+        "Linux",
+        "Android",
+        "iOS"
+      ],
+      "title": "拡張機能にロゴを付け、全OS対応と新拡張「OtaPix」を追加しました",
+      "added": [
+        "新拡張「OtaPix」を掲載しました。X・pixiv・YouTube・FANBOX・Patreon・ポイピクなどのタグが付いたページを書庫へ保存すると、タグをメモへ自動でコピーします。書庫タグフックに対応した本体が必要です。"
+      ],
+      "changed": [
+        "NoShorts・Darling Watching・GoodbyeAD・艦ふぃっと・Discorder・ParadoX Tree Sample（開発者向け）に、それぞれのロゴを付けました（各1.0.2）。",
+        "上記6件とOtaPixの対応OSにiOSを追加し、Windows・Linux・Android・iOSの全OS対応として掲載しました。iOS版はdocument_startのcontent script、popup用のwindow.paradox／chrome.storageの橋、書庫タグフックに対応した新しいビルドが必要です。"
+      ],
+      "fixed": [],
+      "limitations": [
+        "実機・実サイトでの動作は未確認です。特にOtaPixのタグ取得は、サイト側の表示形式によって取れない場合があります。",
+        "iOS版でDiscorderからDiscord Webhookへ送れるかは未確認です。"
+      ],
+      "notes": [
+        "AIを使用して開発しています。個人開発のため、セキュリティ更新が遅れる可能性があります。"
+      ]
     }
   ]
 }

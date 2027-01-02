@@ -1,0 +1,30 @@
+{
+  "addedAt": "2027-01-02",
+  "audit": "verified",
+  "author": "ParadoX contributors",
+  "category": "extension",
+  "description": "書庫へ保存するとき、ページのタグをメモへ自動でコピーします。X・pixiv・YouTube・FANBOX・Patreon・ポイピクなどに対応します。書庫タグフックに対応した本体が必要です。",
+  "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/paradox-otapix.zip",
+  "icon": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/icons/paradox-otapix.png",
+  "id": "paradox-otapix",
+  "license": "MIT",
+  "name": "OtaPix",
+  "network": "通信しません。書庫へ保存する瞬間だけ、ページ内のタグを読み取ります",
+  "paradoxRange": ">=1.1.0",
+  "permissions": [
+    "paradoxLibraryTags",
+    "<all_urls>"
+  ],
+  "platforms": [
+    "windows",
+    "linux",
+    "android",
+    "ios"
+  ],
+  "sha256": "4c8428a760f33634febafa4db307ca80e26b5d65cf68a1313f5f9b053735b125",
+  "status": "published",
+  "summary": "書庫へ保存するとき、ページのタグをメモへコピーします。",
+  "tier": "verified",
+  "updatedAt": "2027-01-02",
+  "version": "1.0.0"
+}

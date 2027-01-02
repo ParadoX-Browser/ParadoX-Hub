@@ -5,8 +5,8 @@
   "category": "extension",
   "description": "window.paradox APIの開発者向けデモです。ツリー表示と移動の実装例であり、一般向けの機能ではありません。",
   "download": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/paradox-tree-sample.zip",
-  "id": "paradox-tree-sample",
   "icon": "https://raw.githubusercontent.com/ParadoX-Browser/ParadoX-Hub/main/files/icons/paradox-tree-sample.png",
+  "id": "paradox-tree-sample",
   "license": "MIT",
   "name": "ParadoX Tree Sample（開発者向け）",
   "paradoxRange": ">=1.0.1",
@@ -17,12 +17,13 @@
   "platforms": [
     "windows",
     "linux",
-    "android"
+    "android",
+    "ios"
   ],
-  "sha256": "34ccd38c81b0c0b17215daff0f396ed7e6197e74adfe3c076acb73a7af617abd",
+  "sha256": "fe01360501c15dae171d021d2015e42d7c72389f7fd6176cd61d5547dcd59b39",
   "status": "published",
   "summary": "開発者向けのAPIデモです。一般向けの機能ではありません。",
   "tier": "verified",
-  "updatedAt": "2027-01-01",
-  "version": "1.0.1"
+  "updatedAt": "2027-01-02",
+  "version": "1.0.2"
 }
